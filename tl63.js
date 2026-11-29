@@ -1749,3 +1749,38 @@ window.TL63=(function(prev){return function(K){prev(K);try{
  setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen622&&!F.seen623&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen623=1;K._();K.Et='menu';
   K.Ie('<h2>🆕 גרסה 6.23 - עוד החלפות בכפרים!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🔄 <b>שתי החלפות חדשות:</b> אמא טל (בית משפחת טל בכפר הטל) רוצה דמדומון ונותנת גלגלון, ושחרית (בית דודה שחר בעיר השחר) רוצה עננלו ונותנת צללון מאומן!</p><p>💡 טלטל שהתקבל בהחלפה מציית עד גבול התגים שלכם - שימו לב!</p></div><button class="btn grn" id="tlx623" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx623').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3600);
 }catch(e){console.error(e)}}})(window.TL63);
+/* ---- 6.24 wandering NPCs for the new villages (dew + dawn) ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ const WLK2=[
+  {id:'wlk-dew', kind:'battle', map:'dew-village', n:'אוהד רץ הטל', pal:'t', axis:'x', fix:11, a:22, b:38, start:38, d:-1, ms:800,
+   team:[[61,16],[89,17]], reward:255, txt:'אני רץ כל בוקר סביב כפר הטל עם הטלטלים שלי! הטל מבריק, הרגליים עובדות, והטלטלים מתחזקים. רוצים קרב בוקר?'},
+  {id:'wlk-dew2', kind:'talk', map:'dew-village', n:'טלי המטיילת', pal:'c', axis:'x', fix:9, a:30, b:48, start:48, d:-1, ms:650,
+   txt:'אני מטיילת בכפר כל היום! שמעתם שנופרת הברכה מחפשת ציידים ליד הברכה? ואמא טל בבית משפחת טל מחליפה טלטלים - יש לה גלגלון חמוד!'},
+  {id:'wlk-dwn', kind:'battle', map:'dawn-city', n:'אור מאמן השחר', pal:'t', axis:'x', fix:36, a:30, b:55, start:55, d:-1, ms:800,
+   team:[[146,36],[128,37]], reward:565, txt:'כל בוקר לפני הזריחה אני כבר מתאמן! מי שקם מוקדם מפגש את הטלטלים הכי נדירים. בואו נראה אם גם אתם קמים מוקדם - בקרב!'},
+  {id:'wlk-dwn2', kind:'talk', map:'dawn-city', n:'זהרי הסב', pal:'b', axis:'x', fix:44, a:10, b:40, start:40, d:-1, ms:700,
+   txt:'אני הולך כל יום אל מצפה השחר לראות את הזריחה. טיפ מסבא: אחרי שמגיעים לשער קסום פעם אחת, אפשר לקפוץ אליו מיד ממפת המסע. ואל תפספסו את המשימה של שחרון הצייד!'},
+ ];
+ if(window.TLWalk&&Array.isArray(window.TLWalk.list)){
+  for(const s of WLK2){
+   const m=K.ua[s.map]; if(!m){console.warn('walk624 skip',s.id);continue}
+   const x=s.axis==='x'?s.start:s.fix, y=s.axis==='x'?s.fix:s.start;
+   let npc;
+   if(s.kind==='battle'){
+    K.Ha.push({id:s.id,n:s.n,map:s.map,x,y,team:s.team,reward:s.reward,txt:s.txt});
+    npc={kind:'trainer',ref:s.id,x,y,dir:'down',pal:s.pal};
+   }else{
+    npc={kind:'talk',id:s.id,n:s.n,x,y,dir:'down',pal:s.pal,txt:s.txt};
+   }
+   m.npcs.push(npc);
+   window.TLWalk.list.push({s,npc,m,d:s.d,next:0});
+  }
+  console.log('walk624 registered:',window.TLWalk.list.length);
+ }
+}catch(e){console.error(e)}}})(window.TL63);
+
+/* ---- 6.24 whats-new: wandering NPCs in the new villages ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen623&&!F.seen624&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen624=1;K._();K.Et='menu';
+  K.Ie('<h2>🆕 גרסה 6.24 - הכפרים מתעוררים לחיים!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🚶 <b>דמויות חדשות מטיילות ברחובות!</b> בכפר הטל ובעיר השחר תפגשו עכשיו שכנים שהולכים להם בין הבתים.</p><p>⚔️ <b>שניים מהם מאמנים:</b> אוהד רץ הטל ואור מאמן השחר ישמחו לקרב אם תדברו איתם. ושניים מספרים סיפורים וטיפים!</p><p>💡 הדמויות זזות באמת - בואו לראות מי עובר היום ברחוב!</p></div><button class="btn grn" id="tlx624" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx624').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3600);
+}catch(e){console.error(e)}}})(window.TL63);
