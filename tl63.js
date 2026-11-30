@@ -1818,3 +1818,9 @@ window.TL63=(function(prev){return function(K){prev(K);try{
  setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen624&&!F.seen626&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen626=1;K._();K.Et='menu';
   K.Ie('<h2>🆕 גרסה 6.26 - הטלטלים החדשים נראים!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🎨 <b>תיקנו תקלה:</b> הטלטלים המפותחים החדשים (כמו בועמלך וסערמלך) נראים עכשיו! קודם ראו רק את הצל שלהם.</p><p>👑 <b>סימן מיוחד:</b> טלטל מפותח מקבל כתר זהב קטן מעל הראש - ככה מכירים שהוא צורה מפותחת!</p></div><button class="btn grn" id="tlx626" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx626').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3600);
 }catch(e){console.error(e)}}})(window.TL63);
+
+/* ---- 6.27 whats-new: party menu - tap for info, reorder with arrows ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen626&&!F.seen627&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen627=1;K._();K.Et='menu';
+  K.Ie('<h2>🆕 גרסה 6.27 - מסדרים את הצוות!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>👆 <b>לחצו על טלטל בתפריט "האוסף והטלטלים שלי"</b> ותראו את כל הפרטים שלו: כוחות, מהלכים וסיפור. סימנו את זה עם סימן ℹ️ על כל כרטיס!</p><p>▲▼ <b>משנים את הסדר:</b> בכרטיס של הטלטל יש כפתורים חדשים "הזז קדימה בצוות" ו"הזז אחורה בצוות" - ככה אתם מחליטים מי ראשון, מי שני ומי אחרון!</p></div><button class="btn grn" id="tlx627" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx627').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3600);
+}catch(e){console.error(e)}}})(window.TL63);
