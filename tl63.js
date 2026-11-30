@@ -1784,3 +1784,9 @@ window.TL63=(function(prev){return function(K){prev(K);try{
  setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen623&&!F.seen624&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen624=1;K._();K.Et='menu';
   K.Ie('<h2>🆕 גרסה 6.24 - הכפרים מתעוררים לחיים!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🚶 <b>דמויות חדשות מטיילות ברחובות!</b> בכפר הטל ובעיר השחר תפגשו עכשיו שכנים שהולכים להם בין הבתים.</p><p>⚔️ <b>שניים מהם מאמנים:</b> אוהד רץ הטל ואור מאמן השחר ישמחו לקרב אם תדברו איתם. ושניים מספרים סיפורים וטיפים!</p><p>💡 הדמויות זזות באמת - בואו לראות מי עובר היום ברחוב!</p></div><button class="btn grn" id="tlx624" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx624').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3600);
 }catch(e){console.error(e)}}})(window.TL63);
+
+/* ---- 6.25 whats-new: daily gift from Uncle Shay ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen624&&!F.seen625&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen625=1;K._();K.Et='menu';
+  K.Ie('<h2>🆕 גרסה 6.25 - מתנה בכל יום!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🎁 <b>פגשתם את דוד שי?</b> הוא עומד בכפר הפרחים, ממש ליד הבית שלכם, והכי אוהב בעולם לתת מתנות!</p><p>🌅 <b>בכל יום מתנה חדשה:</b> אחרי שהלילה עובר והבוקר קם, דוד שי מכין מתנה חדשה - כדורי לכידה, שיקויים או מטבעות. שווה לקפוץ אליו כל יום!</p><p>💡 היום והלילה במשחק מתחלפים כל הזמן - שימו לב לשעון למעלה. כשהשמש זורחת מחדש, גם המתנה מתחדשת!</p></div><button class="btn grn" id="tlx625" style="width:100%">קדימה, למתנה!</button>',mm=>mm.querySelector('#tlx625').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3600);
+}catch(e){console.error(e)}}})(window.TL63);
