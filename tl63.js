@@ -1784,3 +1784,37 @@ window.TL63=(function(prev){return function(K){prev(K);try{
  setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen623&&!F.seen624&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen624=1;K._();K.Et='menu';
   K.Ie('<h2>🆕 גרסה 6.24 - הכפרים מתעוררים לחיים!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🚶 <b>דמויות חדשות מטיילות ברחובות!</b> בכפר הטל ובעיר השחר תפגשו עכשיו שכנים שהולכים להם בין הבתים.</p><p>⚔️ <b>שניים מהם מאמנים:</b> אוהד רץ הטל ואור מאמן השחר ישמחו לקרב אם תדברו איתם. ושניים מספרים סיפורים וטיפים!</p><p>💡 הדמויות זזות באמת - בואו לראות מי עובר היום ברחוב!</p></div><button class="btn grn" id="tlx624" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx624').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3600);
 }catch(e){console.error(e)}}})(window.TL63);
+
+/* ---- 6.26 sprite fix: 6.18/6.20 evolved forms had no sprite painter - only their shadow showed ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ const H=K.H,f=K.f;
+ function crown(ctx,ph){
+  const q=.8*Math.sin(2.5*(ph||0));
+  ctx.save();ctx.translate(0,-34+q);
+  ctx.fillStyle='#ffd94a';ctx.strokeStyle='#8a6a1a';ctx.lineWidth=.9;ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(-7,3);ctx.lineTo(-7,-5);ctx.lineTo(-3.5,-1);ctx.lineTo(0,-8);ctx.lineTo(3.5,-1);ctx.lineTo(7,-5);ctx.lineTo(7,3);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#ff5a6a';ctx.beginPath();ctx.arc(0,-1.5,1.6,0,6.3);ctx.fill();
+  ctx.restore();
+ }
+ function mkEvo(b){
+  const bp=H[b];
+  return function(ctx,ph){
+   ctx.save();ctx.scale(1.13,1.13);bp(ctx,ph);ctx.restore();
+   crown(ctx,ph);
+  };
+ }
+ let fixed=0;
+ for(let i=0;i<f.length;i++){
+  if(H[i]||!f[i])continue;
+  let b=f[i].base,hops=0;
+  while(b!=null&&!H[b]&&hops++<5)b=f[b]?f[b].base:null;
+  if(b!=null&&H[b]){H[i]=mkEvo(b);fixed++}
+ }
+ console.log('sprites626 fixed:',fixed);
+}catch(e){console.error(e)}}})(window.TL63);
+
+/* ---- 6.26 whats-new: the new talatlim are visible! ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen624&&!F.seen626&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen626=1;K._();K.Et='menu';
+  K.Ie('<h2>🆕 גרסה 6.26 - הטלטלים החדשים נראים!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🎨 <b>תיקנו תקלה:</b> הטלטלים המפותחים החדשים (כמו בועמלך וסערמלך) נראים עכשיו! קודם ראו רק את הצל שלהם.</p><p>👑 <b>סימן מיוחד:</b> טלטל מפותח מקבל כתר זהב קטן מעל הראש - ככה מכירים שהוא צורה מפותחת!</p></div><button class="btn grn" id="tlx626" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx626').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3600);
+}catch(e){console.error(e)}}})(window.TL63);
