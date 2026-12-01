@@ -1824,3 +1824,43 @@ window.TL63=(function(prev){return function(K){prev(K);try{
  setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen626&&!F.seen627&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen627=1;K._();K.Et='menu';
   K.Ie('<h2>🆕 גרסה 6.27 - מסדרים את הצוות!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>👆 <b>לחצו על טלטל בתפריט "האוסף והטלטלים שלי"</b> ותראו את כל הפרטים שלו: כוחות, מהלכים וסיפור. סימנו את זה עם סימן ℹ️ על כל כרטיס!</p><p>▲▼ <b>משנים את הסדר:</b> בכרטיס של הטלטל יש כפתורים חדשים "הזז קדימה בצוות" ו"הזז אחורה בצוות" - ככה אתם מחליטים מי ראשון, מי שני ומי אחרון!</p></div><button class="btn grn" id="tlx627" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx627').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3600);
 }catch(e){console.error(e)}}})(window.TL63);
+
+/* ---- 6.28 collection milestones: one-time rewards for catching more talatlim ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ const TH=[[5,{balls:5,coins:100}],[15,{gballs:5,coins:200}],[30,{uballs:3,coins:400}],[60,{uballs:5,coins:800}],[100,{uballs:10,coins:1500}]];
+ const ICON={balls:'⚪',gballs:'🔵',uballs:'🟡',coins:'🪙'};
+ function desc(r){return Object.keys(r).map(k=>r[k]+' '+ICON[k]).join(' + ')}
+ window.TLMilestones={
+  TH,
+  line(s){
+   const F=K.F;const done=(F&&F.mscol)||{};
+   const nx=TH.find(([n])=>s<n&&!done[n]);
+   if(!nx)return s>=100?'🎁 כל פרסי האוסף אצלכם!':'';
+   return '🎁 עוד '+(nx[0]-s)+' תפיסות לפרס: '+desc(nx[1]);
+  },
+  check(){
+   const F=K.F;if(!F||!F.started)return null;
+   F.mscol=F.mscol||{};
+   const s=Object.keys(F.caught||{}).length;
+   const fresh=TH.filter(([n])=>s>=n&&!F.mscol[n]);
+   if(!fresh.length)return null;
+   fresh.forEach(([n,r])=>{F.mscol[n]=1;for(const k in r)F[k]=(F[k]||0)+r[k]});
+   K._();
+   return fresh;
+  }
+ };
+ setInterval(()=>{try{
+  const F=K.F;if(!F||!F.started||K.Et!=='map')return;
+  if(document.querySelector('#modal').style.display==='flex')return;
+  const fresh=window.TLMilestones.check();
+  if(!fresh)return;
+  K.Et='menu';
+  K.Ie('<h2>🎁 פרס אוסף!</h2><div style="text-align:right;font-size:14px;line-height:1.6"><p>כל הכבוד! תפסתם '+Object.keys(F.caught||{}).length+' טלטלים שונים! הנה הפרסים שהגיעו לכם:</p>'+fresh.map(([n,r])=>'<p>🏅 <b>'+n+' טלטלים:</b> '+desc(r)+'</p>').join('')+'<p>💡 המשיכו לאסוף - הפרס הבא כבר מחכה באוסף!</p></div><button class="btn grn" id="tlx628ms" style="width:100%">יש!</button>',mm=>mm.querySelector('#tlx628ms').onclick=()=>{K.He();K.Et='map'});
+ }catch(e){}},4000);
+}catch(e){console.error(e)}}})(window.TL63);
+
+/* ---- 6.28 whats-new: collection milestones ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen627&&!F.seen628&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen628=1;K._();K.Et='menu';
+  K.Ie('<h2>🆕 גרסה 6.28 - פרסי אוסף!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🎁 <b>תופסים טלטלים - מקבלים פרסים!</b> ב-5, 15, 30, 60 ו-100 טלטלים שונים מחכה לכם פרס חד-פעמי: כדורים ומטבעות!</p><p>👀 בתפריט "האוסף והטלטלים שלי" רואים למעלה כמה נשאר לפרס הבא.</p><p>💡 הפרס מגיע פעם אחת לכל שלב - אין צורך לחזור כל יום, משחקים מתי שכיף!</p></div><button class="btn grn" id="tlx628" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx628').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3600);
+}catch(e){console.error(e)}}})(window.TL63);
