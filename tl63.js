@@ -1864,3 +1864,44 @@ window.TL63=(function(prev){return function(K){prev(K);try{
  setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen627&&!F.seen628&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen628=1;K._();K.Et='menu';
   K.Ie('<h2>🆕 גרסה 6.28 - פרסי אוסף!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🎁 <b>תופסים טלטלים - מקבלים פרסים!</b> ב-5, 15, 30, 60 ו-100 טלטלים שונים מחכה לכם פרס חד-פעמי: כדורים ומטבעות!</p><p>👀 בתפריט "האוסף והטלטלים שלי" רואים למעלה כמה נשאר לפרס הבא.</p><p>💡 הפרס מגיע פעם אחת לכל שלב - אין צורך לחזור כל יום, משחקים מתי שכיף!</p></div><button class="btn grn" id="tlx628" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx628').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3600);
 }catch(e){console.error(e)}}})(window.TL63);
+
+/* ---- 6.29 dex filters: show all / caught / missing in the encyclopedia ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ const NAMES=['הכל','✓ נתפסו','??? חסרים'];
+ const MODES=['all','caught','missing'];
+ window.TLDexFilter={
+  mode:'all',
+  pick(mode,caught,total){const out=[];for(let i=0;i<total;i++){const has=!!caught[i];if(mode==='all'||(mode==='caught'&&has)||(mode==='missing'&&!has))out.push(i);}return out;},
+  apply(){
+   const g=document.querySelector('#coll .grid');if(!g)return 0;
+   const F=K.F;const c=(F&&F.caught)||{};
+   const keep=window.TLDexFilter.pick(window.TLDexFilter.mode,c,g.children.length);
+   const on={};keep.forEach(i=>{on[i]=1});
+   let shown=0;
+   for(let i=0;i<g.children.length;i++){const el=g.children[i];const yes=!!on[i];el.style.display=yes?'':'none';if(yes)shown++;}
+   const lbl=document.querySelector('#tldf-count');if(lbl)lbl.textContent='מציג '+shown+' מתוך '+g.children.length;
+   return shown;
+  },
+  paint(){MODES.forEach(m=>{const b=document.querySelector('#tldf-'+m);if(!b)return;const on=window.TLDexFilter.mode===m;b.style.opacity=on?'1':'.5';b.style.fontWeight=on?'700':'400';});},
+  ensure(){
+   const coll=document.querySelector('#coll');if(!coll||getComputedStyle(coll).display==='none')return;
+   const tabs=coll.querySelectorAll('.tabs .btn');let enc=false;tabs.forEach(t=>{if(t.textContent.indexOf('אנציקלופדיה')>-1&&t.className.indexOf('cur')>-1)enc=true;});
+   if(!enc)return;
+   const cb=coll.querySelector('#cb');const g=cb&&cb.querySelector('.grid');if(!g)return;
+   if(cb.querySelector('#tldf-bar'))return;
+   const bar=document.createElement('div');bar.id='tldf-bar';bar.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px';
+   MODES.forEach((m,ix)=>{const b=document.createElement('button');b.className='btn';b.id='tldf-'+m;b.textContent=NAMES[ix];b.style.cssText='flex:1;font-size:14px;padding:7px 4px';b.onclick=()=>{window.TLDexFilter.mode=m;window.TLDexFilter.paint();window.TLDexFilter.apply();};bar.appendChild(b);});
+   const lbl=document.createElement('div');lbl.id='tldf-count';lbl.style.cssText='width:100%;text-align:center;font-size:12px;opacity:.75';
+   bar.appendChild(lbl);
+   cb.insertBefore(bar,g);
+   window.TLDexFilter.paint();window.TLDexFilter.apply();
+  }
+ };
+ setInterval(()=>{try{window.TLDexFilter.ensure();}catch(e){}},800);
+}catch(e){console.error(e)}}})(window.TL63);
+
+/* ---- 6.29 whats-new: encyclopedia filters ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen628&&!F.seen629&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen629=1;K._();K.Et='menu';
+  K.Ie('<h2>🆕 גרסה 6.29 - מסנני אוסף!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🔍 <b>עכשיו קל למצוא מה חסר!</b> באנציקלופדיה (בתוך "האוסף והטלטלים שלי") יש כפתורים חדשים:</p><p>✓ <b>נתפסו</b> - רק הטלטלים שכבר תפסתם<br>❓ <b>חסרים</b> - רק אלו שעוד מחכים שתתפסו אותם<br>📖 <b>הכל</b> - כל הטלטלים</p><p>💡 ככה קל לראות מה עוד חסר לפרס האוסף הבא!</p></div><button class="btn grn" id="tlx629" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx629').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3700);
+}catch(e){console.error(e)}}})(window.TL63);
