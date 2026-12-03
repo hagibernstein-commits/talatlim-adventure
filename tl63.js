@@ -1869,20 +1869,30 @@ window.TL63=(function(prev){return function(K){prev(K);try{
 window.TL63=(function(prev){return function(K){prev(K);try{
  const NAMES=['הכל','✓ נתפסו','??? חסרים'];
  const MODES=['all','caught','missing'];
+ const TYPES=[['fire','אש','#ff7a2f'],['water','מים','#3aa0ff'],['plant','צמח','#4cc24a'],['spark','ברק','#ffd83a'],['earth','אדמה','#b98a52'],['norm','רגיל','#c8c8c8'],['ice','קרח','#8fdcf5'],['wind','רוח','#9fe3c4'],['bug','חרק','#b4d94a'],['shadow','צל','#8a74c9'],['light','אור','#ffe27a'],['metal','ברזל','#b4bfd0'],['fight','לוחם','#e0745a'],['dragon','דרקון','#7a7af0'],['sound','צליל','#ff9ad0'],['venom','ארס','#b46ad8']];
  window.TLDexFilter={
   mode:'all',
+  type:'all',
+  TYPES,
   pick(mode,caught,total){const out=[];for(let i=0;i<total;i++){const has=!!caught[i];if(mode==='all'||(mode==='caught'&&has)||(mode==='missing'&&!has))out.push(i);}return out;},
+  pick2(mode,type,caught,types,total){const out=[];for(let i=0;i<total;i++){const has=!!caught[i];if(!(mode==='all'||(mode==='caught'&&has)||(mode==='missing'&&!has)))continue;if(type!=='all'&&types[i]!==type)continue;out.push(i);}return out;},
   apply(){
    const g=document.querySelector('#coll .grid');if(!g)return 0;
    const F=K.F;const c=(F&&F.caught)||{};
-   const keep=window.TLDexFilter.pick(window.TLDexFilter.mode,c,g.children.length);
+   const types=K.f.map(s=>s.t);
+   const keep=window.TLDexFilter.pick2(window.TLDexFilter.mode,window.TLDexFilter.type,c,types,g.children.length);
    const on={};keep.forEach(i=>{on[i]=1});
    let shown=0;
    for(let i=0;i<g.children.length;i++){const el=g.children[i];const yes=!!on[i];el.style.display=yes?'':'none';if(yes)shown++;}
    const lbl=document.querySelector('#tldf-count');if(lbl)lbl.textContent='מציג '+shown+' מתוך '+g.children.length;
    return shown;
   },
-  paint(){MODES.forEach(m=>{const b=document.querySelector('#tldf-'+m);if(!b)return;const on=window.TLDexFilter.mode===m;b.style.opacity=on?'1':'.5';b.style.fontWeight=on?'700':'400';});},
+  paint(){
+   MODES.forEach(m=>{const b=document.querySelector('#tldf-'+m);if(!b)return;const on=window.TLDexFilter.mode===m;b.style.opacity=on?'1':'.5';b.style.fontWeight=on?'700':'400';});
+   const pa=(id,on,col)=>{const b=document.querySelector('#'+id);if(!b)return;b.style.opacity=on?'1':'.45';b.style.fontWeight=on?'700':'400';b.style.border=(on?'2px solid #fff':'1px solid '+col);};
+   pa('tldf-t-all',window.TLDexFilter.type==='all','#888');
+   TYPES.forEach(([t,,col])=>pa('tldf-t-'+t,window.TLDexFilter.type===t,col));
+  },
   ensure(){
    const coll=document.querySelector('#coll');if(!coll||getComputedStyle(coll).display==='none')return;
    const tabs=coll.querySelectorAll('.tabs .btn');let enc=false;tabs.forEach(t=>{if(t.textContent.indexOf('אנציקלופדיה')>-1&&t.className.indexOf('cur')>-1)enc=true;});
@@ -1893,6 +1903,11 @@ window.TL63=(function(prev){return function(K){prev(K);try{
    MODES.forEach((m,ix)=>{const b=document.createElement('button');b.className='btn';b.id='tldf-'+m;b.textContent=NAMES[ix];b.style.cssText='flex:1;font-size:14px;padding:7px 4px';b.onclick=()=>{window.TLDexFilter.mode=m;window.TLDexFilter.paint();window.TLDexFilter.apply();};bar.appendChild(b);});
    const lbl=document.createElement('div');lbl.id='tldf-count';lbl.style.cssText='width:100%;text-align:center;font-size:12px;opacity:.75';
    bar.appendChild(lbl);
+   const trow=document.createElement('div');trow.id='tldf-types';trow.style.cssText='width:100%;display:flex;gap:5px;overflow-x:auto;padding:2px 0;-webkit-overflow-scrolling:touch';
+   const mkT=(id,label,col)=>{const b=document.createElement('button');b.className='btn';b.id=id;b.textContent=label;b.style.cssText='font-size:12px;padding:4px 10px;white-space:nowrap;border:1px solid '+col;b.onclick=()=>{window.TLDexFilter.type=(id==='tldf-t-all')?'all':id.slice(7);window.TLDexFilter.paint();window.TLDexFilter.apply();};return b;};
+   trow.appendChild(mkT('tldf-t-all','כל הסוגים','#888'));
+   TYPES.forEach(([t,he,col])=>trow.appendChild(mkT('tldf-t-'+t,he,col)));
+   bar.appendChild(trow);
    cb.insertBefore(bar,g);
    window.TLDexFilter.paint();window.TLDexFilter.apply();
   }
@@ -1904,4 +1919,10 @@ window.TL63=(function(prev){return function(K){prev(K);try{
 window.TL63=(function(prev){return function(K){prev(K);try{
  setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen628&&!F.seen629&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen629=1;K._();K.Et='menu';
   K.Ie('<h2>🆕 גרסה 6.29 - מסנני אוסף!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🔍 <b>עכשיו קל למצוא מה חסר!</b> באנציקלופדיה (בתוך "האוסף והטלטלים שלי") יש כפתורים חדשים:</p><p>✓ <b>נתפסו</b> - רק הטלטלים שכבר תפסתם<br>❓ <b>חסרים</b> - רק אלו שעוד מחכים שתתפסו אותם<br>📖 <b>הכל</b> - כל הטלטלים</p><p>💡 ככה קל לראות מה עוד חסר לפרס האוסף הבא!</p></div><button class="btn grn" id="tlx629" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx629').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3700);
+}catch(e){console.error(e)}}})(window.TL63);
+
+/* ---- 6.30 whats-new: type filter in the encyclopedia ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen629&&!F.seen630&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen630=1;K._();K.Et='menu';
+  K.Ie('<h2>🆕 גרסה 6.30 - מסנן סוגים!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🎨 <b>מסנן חדש באנציקלופדיה!</b> מתחת לכפתורים יש שורת סוגים צבעונית:</p><p>🔥 אש · 💧 מים · 🌱 צמח · ⚡ ברק ועוד 12 סוגים!</p><p>👆 לוחצים על סוג ורואים רק את הטלטלים ממנו. אפשר גם לגלול את השורה הצידה כדי לראות את כל הסוגים.</p><p>💡 אפשר לשלב: למשל "חסרים" + "אש" יראה רק טלטלי אש שעוד לא תפסתם!</p></div><button class="btn grn" id="tlx630" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx630').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3800);
 }catch(e){console.error(e)}}})(window.TL63);
