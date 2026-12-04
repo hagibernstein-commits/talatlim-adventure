@@ -1926,3 +1926,9 @@ window.TL63=(function(prev){return function(K){prev(K);try{
  setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen629&&!F.seen630&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen630=1;K._();K.Et='menu';
   K.Ie('<h2>🆕 גרסה 6.30 - מסנן סוגים!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🎨 <b>מסנן חדש באנציקלופדיה!</b> מתחת לכפתורים יש שורת סוגים צבעונית:</p><p>🔥 אש · 💧 מים · 🌱 צמח · ⚡ ברק ועוד 12 סוגים!</p><p>👆 לוחצים על סוג ורואים רק את הטלטלים ממנו. אפשר גם לגלול את השורה הצידה כדי לראות את כל הסוגים.</p><p>💡 אפשר לשלב: למשל "חסרים" + "אש" יראה רק טלטלי אש שעוד לא תפסתם!</p></div><button class="btn grn" id="tlx630" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx630').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3800);
 }catch(e){console.error(e)}}})(window.TL63);
+
+/* ---- 6.31 whats-new: effectiveness hints on battle moves ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen630&&!F.seen631&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen631=1;K._();K.Et='menu';
+  K.Ie('<h2>🆕 גרסה 6.31 - רמז חוזק בקרב!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>⚔️ עכשיו, כשאתם בקרב ובוחרים מהלך, ליד כל מהלך כתוב כמה הוא טוב נגד היריב:</p><p>💪 <b>חזק!</b> - יגרום נזק כפול<br>🛡 <b>חלש</b> - יגרום מעט נזק<br>רגיל - נזק רגיל</p><p>💡 ככה לומדים איזה סוג מנצח איזה סוג: מים מנצחים אש, אש מנצחת צמח, ברק מנצח מים...</p><p>נסו לבחור תמיד מהלך עם 💪!</p></div><button class="btn grn" id="tlx631" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx631').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3900);
+}catch(e){console.error(e)}}})(window.TL63);
