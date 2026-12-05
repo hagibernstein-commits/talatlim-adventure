@@ -1932,3 +1932,9 @@ window.TL63=(function(prev){return function(K){prev(K);try{
  setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen630&&!F.seen631&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen631=1;K._();K.Et='menu';
   K.Ie('<h2>🆕 גרסה 6.31 - רמז חוזק בקרב!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>⚔️ עכשיו, כשאתם בקרב ובוחרים מהלך, ליד כל מהלך כתוב כמה הוא טוב נגד היריב:</p><p>💪 <b>חזק!</b> - יגרום נזק כפול<br>🛡 <b>חלש</b> - יגרום מעט נזק<br>רגיל - נזק רגיל</p><p>💡 ככה לומדים איזה סוג מנצח איזה סוג: מים מנצחים אש, אש מנצחת צמח, ברק מנצח מים...</p><p>נסו לבחור תמיד מהלך עם 💪!</p></div><button class="btn grn" id="tlx631" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx631').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3900);
 }catch(e){console.error(e)}}})(window.TL63);
+
+/* ---- 6.32 whats-new: type-matchup hints on the swap menu ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen631&&!F.seen632&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen632=1;K._();K.Et='menu';
+  K.Ie('<h2>🆕 גרסה 6.32 - עזרה בבחירת מחליף!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🔁 כשאתם מחליפים טלטל באמצע קרב, ליד כל טלטל בצוות רשום עכשיו:</p><p>💪 <b>חזק כאן!</b> - הסוג שלו חזק נגד היריב<br>🛡 <b>חלש כאן</b> - הסוג שלו חלש נגד היריב</p><p>💡 במיוחד שימושי כשהטלטל שלכם מותש וצריך לבחור מי נכנס במקומו!</p></div><button class="btn grn" id="tlx632" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx632').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},4000);
+}catch(e){console.error(e)}}})(window.TL63);
