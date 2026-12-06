@@ -1933,6 +1933,12 @@ window.TL63=(function(prev){return function(K){prev(K);try{
   K.Ie('<h2>🆕 גרסה 6.31 - רמז חוזק בקרב!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>⚔️ עכשיו, כשאתם בקרב ובוחרים מהלך, ליד כל מהלך כתוב כמה הוא טוב נגד היריב:</p><p>💪 <b>חזק!</b> - יגרום נזק כפול<br>🛡 <b>חלש</b> - יגרום מעט נזק<br>רגיל - נזק רגיל</p><p>💡 ככה לומדים איזה סוג מנצח איזה סוג: מים מנצחים אש, אש מנצחת צמח, ברק מנצח מים...</p><p>נסו לבחור תמיד מהלך עם 💪!</p></div><button class="btn grn" id="tlx631" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx631').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3900);
 }catch(e){console.error(e)}}})(window.TL63);
 
+/* ---- 6.33 whats-new: live catch-chance hints on the ball menu ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen632&&!F.seen633&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen633=1;K._();K.Et='menu';
+  K.Ie('<h2>🆕 גרסה 6.33 - כמה סיכוי יש לכדור?</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>⚪ כשזורקים כדור בקרב, ליד כל כדור רשום עכשיו מה הסיכוי שלו לתפוס בדיוק את היריב הזה:</p><p>🎯 <b>גבוה</b> - כדאי לזרוק!<br>🙂 <b>בינוני</b> - אפשר, אבל אולי קודם להחליש את היריב בקרב<br>😅 <b>נמוך</b> - קודם תורידו לו חיים, או נסו כדור חזק יותר</p><p>💡 טיפ: ככל שנשארו ליריב פחות חיים, הסיכוי עולה!</p></div><button class="btn grn" id="tlx633" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx633').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3900);
+}catch(e){console.error(e)}}})(window.TL63);
+
 /* ---- 6.32 whats-new: type-matchup hints on the swap menu ---- */
 window.TL63=(function(prev){return function(K){prev(K);try{
  setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen631&&!F.seen632&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen632=1;K._();K.Et='menu';
