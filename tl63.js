@@ -1933,6 +1933,12 @@ window.TL63=(function(prev){return function(K){prev(K);try{
   K.Ie('<h2>🆕 גרסה 6.31 - רמז חוזק בקרב!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>⚔️ עכשיו, כשאתם בקרב ובוחרים מהלך, ליד כל מהלך כתוב כמה הוא טוב נגד היריב:</p><p>💪 <b>חזק!</b> - יגרום נזק כפול<br>🛡 <b>חלש</b> - יגרום מעט נזק<br>רגיל - נזק רגיל</p><p>💡 ככה לומדים איזה סוג מנצח איזה סוג: מים מנצחים אש, אש מנצחת צמח, ברק מנצח מים...</p><p>נסו לבחור תמיד מהלך עם 💪!</p></div><button class="btn grn" id="tlx631" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx631').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3900);
 }catch(e){console.error(e)}}})(window.TL63);
 
+/* ---- 6.34 whats-new: damage-range preview on fight moves ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen633&&!F.seen634&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen634=1;K._();K.Et='menu';
+  K.Ie('<h2>🆕 גרסה 6.34 - כמה נזק יעשה המהלך?</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>⚔️ כשבוחרים מהלך בקרב, ליד כל מהלך רשום עכשיו גם כמה נזק הוא צפוי לעשות ליריב הנוכחי, למשל: נזק 12-15.</p><p>💪 מהלך חזק נגד הסוג של היריב יראה נזק גבוה יותר, ומהלך חלש 🛡 יראה נזק נמוך.</p><p>💡 ככה אפשר להשוות בין המהלכים ולבחור את הטוב ביותר לכל קרב!</p></div><button class="btn grn" id="tlx634" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx634').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3900);
+}catch(e){console.error(e)}}})(window.TL63);
+
 /* ---- 6.33 whats-new: live catch-chance hints on the ball menu ---- */
 window.TL63=(function(prev){return function(K){prev(K);try{
  setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen632&&!F.seen633&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen633=1;K._();K.Et='menu';
