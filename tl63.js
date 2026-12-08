@@ -1933,6 +1933,12 @@ window.TL63=(function(prev){return function(K){prev(K);try{
   K.Ie('<h2>🆕 גרסה 6.31 - רמז חוזק בקרב!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>⚔️ עכשיו, כשאתם בקרב ובוחרים מהלך, ליד כל מהלך כתוב כמה הוא טוב נגד היריב:</p><p>💪 <b>חזק!</b> - יגרום נזק כפול<br>🛡 <b>חלש</b> - יגרום מעט נזק<br>רגיל - נזק רגיל</p><p>💡 ככה לומדים איזה סוג מנצח איזה סוג: מים מנצחים אש, אש מנצחת צמח, ברק מנצח מים...</p><p>נסו לבחור תמיד מהלך עם 💪!</p></div><button class="btn grn" id="tlx631" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx631').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3900);
 }catch(e){console.error(e)}}})(window.TL63);
 
+/* ---- 6.35 whats-new: foe type badge on the battle HP bar ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen634&&!F.seen635&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen635=1;K._();K.Et='menu';
+  K.Ie('<h2>🆕 גרסה 6.35 - איזה סוג היריב?</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>⚔️ בקרב, ליד שם היריב מופיע עכשיו גם הסמל של הסוג שלו, בדיוק כמו אצל הטלטלים שלכם.</p><p>💡 ככה קל לזכור מי חזק נגד מי: מסתכלים על הסוג של היריב ובוחרים מהלך שמנצח אותו. אם ליריב יש שני סוגים, תראו את שניהם!</p></div><button class="btn grn" id="tlx635" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx635').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3900);
+}catch(e){console.error(e)}}})(window.TL63);
+
 /* ---- 6.34 whats-new: damage-range preview on fight moves ---- */
 window.TL63=(function(prev){return function(K){prev(K);try{
  setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen633&&!F.seen634&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen634=1;K._();K.Et='menu';
