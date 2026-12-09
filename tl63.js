@@ -1933,6 +1933,12 @@ window.TL63=(function(prev){return function(K){prev(K);try{
   K.Ie('<h2>🆕 גרסה 6.31 - רמז חוזק בקרב!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>⚔️ עכשיו, כשאתם בקרב ובוחרים מהלך, ליד כל מהלך כתוב כמה הוא טוב נגד היריב:</p><p>💪 <b>חזק!</b> - יגרום נזק כפול<br>🛡 <b>חלש</b> - יגרום מעט נזק<br>רגיל - נזק רגיל</p><p>💡 ככה לומדים איזה סוג מנצח איזה סוג: מים מנצחים אש, אש מנצחת צמח, ברק מנצח מים...</p><p>נסו לבחור תמיד מהלך עם 💪!</p></div><button class="btn grn" id="tlx631" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx631').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3900);
 }catch(e){console.error(e)}}})(window.TL63);
 
+/* ---- 6.36 whats-new: status + held-item explanations on the monster info card ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen635&&!F.seen636&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen636=1;K._();K.Et='menu';
+  K.Ie('<h2>🆕 גרסה 6.36 - מה קרה לטלטל?</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>ℹ️ בכרטיס המידע של כל טלטל (לוחצים עליו בצוות) מופיעים עכשיו הסברים חדשים:</p><p>🤒 אם לטלטל יש מצב מיוחד כמו כוויה, שינה או רעל - מוסבר בדיוק מה זה עושה, ואיך לרפא (תה מרפא 🍵!).<br>🎒 אם הטלטל מחזיק פריט - מוסבר מה הפריט עושה.</p><p>💡 ככה תמיד יודעים איך לעזור לטלטלים שלנו!</p></div><button class="btn grn" id="tlx636" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx636').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3900);
+}catch(e){console.error(e)}}})(window.TL63);
+
 /* ---- 6.35 whats-new: foe type badge on the battle HP bar ---- */
 window.TL63=(function(prev){return function(K){prev(K);try{
  setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen634&&!F.seen635&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen635=1;K._();K.Et='menu';
