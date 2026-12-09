@@ -1066,7 +1066,7 @@ window.TL63_r4=function(K,X){
    if(!pos){
     const T=hills.tiles,H=T.length,W=T[0].length;
     const used=[...(hills.npcs||[]),...(hills.links||[]),...(hills.signs||[]),...(hills.items||[]),...(hills.spots||[])];
-    const free=(x,y)=>{const v=T[y]&&T[y][x];return v===0||v===12};
+    const free=(x,y)=>{const v=T[y]&&T[y][x];return v!=null&&!K.ut.has(v)&&v!==1};
     outer:for(let y=2;y<H-6;y++)for(let x=13;x<W-7;x++){
      let ok=true;
      for(let dy=0;dy<4&&ok;dy++)for(let dx=0;dx<5&&ok;dx++)if(!free(x+dx,y+dy))ok=false;
@@ -1961,4 +1961,159 @@ window.TL63=(function(prev){return function(K){prev(K);try{
 window.TL63=(function(prev){return function(K){prev(K);try{
  setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen631&&!F.seen632&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen632=1;K._();K.Et='menu';
   K.Ie('<h2>🆕 גרסה 6.32 - עזרה בבחירת מחליף!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🔁 כשאתם מחליפים טלטל באמצע קרב, ליד כל טלטל בצוות רשום עכשיו:</p><p>💪 <b>חזק כאן!</b> - הסוג שלו חזק נגד היריב<br>🛡 <b>חלש כאן</b> - הסוג שלו חלש נגד היריב</p><p>💡 במיוחד שימושי כשהטלטל שלכם מותש וצריך לבחור מי נכנס במקומו!</p></div><button class="btn grn" id="tlx632" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx632').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},4000);
+}catch(e){console.error(e)}}})(window.TL63);
+
+/* ---- 6.37 stages: magic gate to stage 2 "הרי הכוכבים" (items 1,1a,4,8) ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ const F=K.F;
+ if(F&&F.started&&!F.stage){F.stage=1;K._()}
+ // stage-1 badges: the 8 hall badges
+ const badges1=()=>{const F=K.F,d=F.defeated||{};return ['gym1','gym2','gym3','gymE','gymF','gymH','gymG','gymI'].filter(g=>d[g]).length};
+ const allBadges1=()=>badges1()>=8;
+ // mountain zones (item 8: wild lv 40+)
+ if(K.d&&!K.d.M){
+  const ok=i=>!!K.f[i];
+  K.d.M={n:'מעלה ההרים',sp:[46,47,34,36,53,54].filter(ok),night:[54,55,56,54,53,47].filter(ok),lv:[40,47],bg:['#8a7a9a','#d8c8a8','#5a4a6a']};
+  K.d.N={n:'פסגת הכוכבים',sp:[55,56,57,53,54,57].filter(ok),night:[58,58,56,57,55,54].filter(ok),lv:[44,50],bg:['#3a3a6a','#9aa8e8','#2a2a4a']};
+ }
+ const CH2={'#':31,'.':0,'g':1,'G':12,'T':2,'W':49,'*':3};
+ const mkMap=(id,n,zone,rows,town)=>{if(K.ua[id])return K.ua[id];
+  const tiles=rows.map(r=>[...r].map(c=>CH2[c]??0));
+  const mp={id,n,zone,w:rows[0].length,h:rows.length,indoor:!1,town:!!town,buildings:[],npcs:[],links:[],spots:[],items:[],signs:[],doors:[],fields:[],deco:[],tiles};
+  K.ua[id]=mp;return mp};
+ // שער ההרים - the magic gate plaza
+ const gate=mkMap('mt-gate','שער ההרים','M',[
+  '#############',
+  '#..*..D..*..#',
+  '#.T...g...T.#',
+  '#.....g.....#',
+  '#..S..g..S..#',
+  '#.....g.....#',
+  '#.....g.....#',
+  '#..S..g..S..#',
+  '#.....g.....#',
+  '#.....g.....#',
+  '######g######']);
+ gate.tiles[1][6]=8;gate.spawn={x:6,y:9};gate.exit=1;
+ gate.doors.push({x:6,y:1,into:'mt-pass',req:{ok:allBadges1,msg:'🌀 השער הקסום סגור. הוא נפתח רק למי שאסף את כל 8 התגים של שלב 1!'}});
+ gate.npcs.push({kind:'talk',n:'זקן השער החכם',x:5,y:2,dir:'down',pal:'c',txt:'🌀 זהו השער הקסום אל שלב 2: הרי הכוכבים! הוא נפתח רק למאמן שאסף את כל 8 התגים: הגביש, הברכה, הכפור, הלהבה, הערפל והסערה. כמה תגים יש לכם? כתוב בכרטיס המאמן שבתפריט. אספתם הכל? צעדו אל השער!'});
+ gate.tiles[4][3]=9;gate.tiles[4][9]=9;gate.signs.push({x:3,y:4,msg:'🌀 שער ההרים: שער קסום אל הרי הכוכבים - שלב 2! שם מחכים עיירה חדשה וטלטלים חזקים מרמה 40.'});
+ gate.signs.push({x:9,y:4,msg:'🌀 השער נפתח רק עם כל 8 התגים של שלב 1. התגים רשומים בכרטיס המאמן בתפריט ☰'});
+ // מעלה ההרים - mountain pass, wild lv 40+
+ const pass=mkMap('mt-pass','מעלה ההרים','M',[
+  '################',
+  '#S..GG....GG..g#',
+  '#...GGG..GGG..g#',
+  '#.T..G..T..G..g#',
+  '#......T......g#',
+  '#..G..TTT..G..g#',
+  '#.GG.........Gg#',
+  '#..G..WWW..T.g.#',
+  '#.....WWW....g.#',
+  '#..G......GG.g.#',
+  '#..T..G...G.g..#',
+  '#......G..g....#',
+  '#..GG....g..SD.#',
+  '########g#######']);
+ pass.tiles[12][13]=8;pass.tiles[1][15]=8;pass.tiles[1][1]=9;pass.tiles[12][12]=9;pass.spawn={x:7,y:11};
+ pass.doors.push({x:13,y:12,into:'mt-gate'});
+ pass.doors.push({x:15,y:1,into:'mt-town'});
+ pass.signs.push({x:1,y:1,msg:'🪧 מעלה ההרים: טלטלים פראיים חזקים מרמה 40! בקצה המעלה ➡ עיירת הצוקים'});
+ pass.signs.push({x:12,y:12,msg:'🪧 דרך ההרים: למטה שער ההרים, למעלה עיירת הצוקים'});
+ pass.spots=[{x:3,y:3},{x:12,y:8}];pass.items=[{x:5,y:5},{x:10,y:10}];
+ // עיירת הצוקים - cliff town with nurse, shop, hall (item 1a: own cities)
+ const town=mkMap('mt-town','עיירת הצוקים','M',[
+  '################',
+  '#..............#',
+  '#..............#',
+  '#..g..g....T...#',
+  '#..g..g........#',
+  '#..g..g....T...#',
+  '#..g..g........#',
+  '#..g..g........#',
+  '#..g..g....T...#',
+  '#..g..g........#',
+  '#..g..g......T.#',
+  '#..g..g....S...#',
+  '#######g########'],!0);
+ town.tiles[11][7]=8;town.tiles[11][11]=9;town.spawn={x:7,y:10};
+ town.doors.push({x:7,y:11,into:'mt-pass'});
+ town.signs.push({x:11,y:11,msg:'🪧 עיירת הצוקים: 🏥 אחות מרפאת חינם · 🛒 מכולת · 👑 היכל ההרים - התג של שלב 2!'});
+ town.spots=[{x:2,y:9},{x:13,y:5}];town.items=[{x:12,y:3}];
+ // town buildings (visual only, flat roofs)
+ const addB=(mp,b)=>{if(mp.buildings.some(q=>q.icon===b.icon))return;mp.buildings.push(Object.assign({doorX:b.x+Math.floor(b.w/2),frontY:b.y+b.h},b));
+  for(let x=b.x;x<b.x+b.w;x++)mp.tiles[b.y][x]=6;
+  for(let y=b.y+1;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++)mp.tiles[y][x]=7;};
+ addB(town,{x:2,y:1,w:4,h:3,roof:'#c86a5a',wall:'#f8ecd8',icon:'🏥',name:'בית מרפא ההרים'});
+ addB(town,{x:8,y:1,w:4,h:3,roof:'#5a8ac8',wall:'#eef4ff',icon:'🛒',name:'מכולת ההרים'});
+ addB(town,{x:5,y:5,w:6,h:4,roof:'#8a6ac8',wall:'#e8dcff',icon:'👑',name:'היכל ההרים',gym:!0});
+ // native NPC kinds: nurse heals, seller opens the shop UI (same kind string as existing shops)
+ const sellerKind=((K.ua['shop-hills']||{}).npcs||[]).map(n=>n.kind).find(k=>k!=='talk'&&k!=='nurse')||'shop';
+ town.npcs.push({kind:'nurse',n:'אחות של ההרים',x:3,y:4,dir:'down',pal:'nurse',txt:'🏥 כאן מרפאים את כל הצוות - בחינם, תמיד!'});
+ town.npcs.push({kind:sellerKind,n:'רמי של ההרים',x:9,y:4,dir:'down',pal:'shop',txt:'🛒 ציוד למטפסי ההרים!'});
+ // badge trial (item 4): two hall trainers then the champion, via the native gym flow
+ if(!(K.Ha||[]).some(t=>t.id==='gymMa')){
+  K.Ha.push({id:'gymMa',n:'דנה · מאמנת ההיכל',map:'mt-town',x:6,y:10,team:[[46,42],[47,43]],reward:300,txt:'ברוכים הבאים להיכל ההרים! אנחנו שני מאמני התג - וכל ניצחון על אחד מאיתנו נותן שדרוג קטן. מתחילים?'});
+  K.Ha.push({id:'gymMb',n:'יוסי · מטפס ההיכל',map:'mt-town',x:9,y:10,team:[[53,44],[54,45],[55,45]],reward:400,txt:'דנה חזקה, אה? אצלי זה נגמר רק כשהצוות שלך נושם כבד. בואו נראה!'});
+  K.Ha.push({id:'gymM',n:'גאון · אלוף ההרים',gym:11,badge:'תג ההרים',map:'mt-town',x:7,y:9,team:[[55,47],[56,48],[57,49],[58,50]],reward:900,txt:'הגעתם לראש ההר! אני גאון, אלוף היכל ההרים. תג ההרים מחכה רק לחזקים ביותר. לקרב!'});
+ }
+ town.npcs.push({kind:'trainer',ref:'gymMa',map:'mt-town',x:6,y:10,dir:'down',pal:'t'});
+ town.npcs.push({kind:'trainer',ref:'gymMb',map:'mt-town',x:9,y:10,dir:'down',pal:'t'});
+ // register the hall in the gyms registry (native flow: beat both trainers first)
+ const addChamp=()=>{try{const F=K.F;if(!F||!F.started||!F.defeated)return;const mp=K.ua['mt-town'];if(!mp||!mp.npcs)return;const has=mp.npcs.some(p=>p.ref==='gymM');
+  if(F.defeated.gymMa&&F.defeated.gymMb){if(!has){mp.npcs.push({kind:'trainer',ref:'gymM',map:'mt-town',x:7,y:9,dir:'down',pal:'gym'});K.Bt('🏆 דנה ויוסי מחיאות כפיים! גאון, אלוף ההרים, מחכה לך בהיכל!',3600)}}else if(has){mp.npcs=mp.npcs.filter(p=>p.ref!=='gymM')}}catch(e){}};
+ addChamp();
+ try{const Z=K.Z||K.za;if(Z&&Z.length&&!Z.some(g=>g.id==='gymM')){Z.push({id:'gymM',n:'היכל ההרים',zone:'M',back:'mt-town',master:'gymM',j1:K.Ha.find(t=>t.id==='gymMa'),j2:K.Ha.find(t=>t.id==='gymMb'),lockTxt:'רגע, אלוף צעיר! כדי להתמודד מול גאון צריך קודם לנצח את דנה ואת יוסי, מאמני התג של ההיכל. כל ניצחון עליהם נותן שדרוג קטן!'})}}catch(e){console.error('gymM-reg',e)}
+ // two trainers on the pass
+ if(!(K.Ha||[]).some(t=>t.id==='mt-w1')){
+  K.Ha.push({id:'mt-w1',n:'נועה מטפסת ההרים',map:'mt-pass',x:5,y:8,team:[[46,41],[48,42]],reward:280,txt:'האוויר בפסגות דליל, אבל הקרבות שלי לוהטים! מוכנים?'});
+  K.Ha.push({id:'mt-w2',n:'אבי שובל ההרים',map:'mt-pass',x:11,y:4,team:[[53,42],[54,43],[47,43]],reward:320,txt:'אני פותח שבילים בהרים כבר עשרים שנה. אף טלטלן לא עוצר אותי!'});
+ }
+ pass.npcs.push({kind:'trainer',ref:'mt-w1',map:'mt-pass',x:5,y:8,dir:'down',pal:'t'});
+ pass.npcs.push({kind:'trainer',ref:'mt-w2',map:'mt-pass',x:11,y:4,dir:'down',pal:'t'});
+ // entrance building on route-storm (free spot scan, shadow-hq pattern)
+ try{
+  const rs=K.ua['route-storm'];
+  if(rs&&!rs.buildings.some(b=>b.into==='mt-gate')){
+   let pos=F&&F.gatePos;
+   if(!pos){
+    const T=rs.tiles,H=T.length,W=T[0].length;
+    const used=[...(rs.npcs||[]),...(rs.links||[]),...(rs.signs||[]),...(rs.items||[]),...(rs.spots||[])];
+    const free=(x,y)=>{const v=T[y]&&T[y][x];return v!=null&&!K.ut.has(v)&&v!==1};
+    outer:for(let y=2;y<8;y++)for(let x=2;x<W-6;x++){
+     let ok2=true;
+     for(let dy=0;dy<3&&ok2;dy++)for(let dx=0;dx<4&&ok2;dx++)if(!free(x+dx,y+dy))ok2=false;
+     if(ok2&&used.some(u=>u.x>=x-1&&u.x<x+5&&u.y>=y-1&&u.y<y+4))ok2=false;
+     if(ok2){pos={x,y};break outer}
+    }
+    if(!pos){for(let y=2;y<H-6&&!pos;y++)for(let x=2;x<W-6&&!pos;x++){let ok2=true;
+     for(let dy=0;dy<3&&ok2;dy++)for(let dx=0;dx<4&&ok2;dx++)if(!free(x+dx,y+dy))ok2=false;
+     if(ok2)pos={x,y}}}
+    if(pos&&F){F.gatePos=pos;K._()}
+   }
+   if(pos){
+    const bx=pos.x,by=pos.y,n=bx+1;
+    rs.buildings.push({x:bx,y:by,w:4,h:3,roof:'#8a6ac8',wall:'#e8dcff',icon:'🌀',name:'שער ההרים',into:'mt-gate',doorX:n,frontY:by+3});
+    for(let x=bx;x<bx+4;x++)rs.tiles[by][x]=x===n?13:6;
+    for(let y=by+1;y<by+3;y++)for(let x=bx;x<bx+4;x++)rs.tiles[y][x]=7;
+    rs.tiles[by+2][n]=8;
+    if(rs.tiles[by+3]&&rs.tiles[by+3][n]!=null)rs.tiles[by+3][n]=1;
+    rs.doors=rs.doors||[];rs.doors.push({x:n,y:by+2,into:'mt-gate'});
+    rs.signs.push({x:bx+2,y:by+3,msg:'🌀 שער ההרים: שער קסום אל שלב 2 - הרי הכוכבים! נפתח עם כל 8 התגים.'});
+    rs.tiles[by+3][bx+2]=9;
+   }
+  }
+ }catch(e){console.error('gate-bld',e)}
+ // small-upgrade grants (item 4) + champion badge hall-of-fame + stage banner
+ setInterval(()=>{try{addChamp();const F=K.F;if(!F||!F.started||!F.defeated)return;F.items=F.items||{};
+  if(F.defeated.gymMa&&!F.up_gymMa){F.up_gymMa=1;F.items.charm_earth=(F.items.charm_earth||0)+1;K._();K.Bt('🎁 שדרוג קטן: קמיע האדמה! מחזיקים אותו לחיזוק מכות אדמה ב־20%',3000)}
+  if(F.defeated.gymMb&&!F.up_gymMb){F.up_gymMb=1;F.items.xp_star=(F.items.xp_star||0)+1;K._();K.Bt('🎁 שדרוג קטן: כוכב הניסיון! בונוס 50% נקודות ניסיון למחזיק',3000)}
+  F.hof=F.hof||[];
+  if(F.defeated.gymM&&!F.hof.some(h=>h.id==='gymM')){F.hof.push({id:'gymM',ts:Date.now(),title:'אלוף היכל ההרים',team:F.party.slice(0,6).map(p=>({sp:p.sp,lv:p.lv,shiny:!!p.shiny}))});K._();K.Bt('👑 תג ההרים אצלכם! נרשמתם בהיכל התהילה!',3200)}
+  const cm=K.an&&K.an();
+  if(cm&&cm.id==='mt-pass'&&(F.stage||1)<2){F.stage=2;K._();K.Bt('🏔️ שלב 2: הרי הכוכבים! הטלטלים כאן מרמה 40 ומעלה!',3200)}
+ }catch(e){}},4000);
+ // whats-new 6.37
+ setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen636&&!F.seen637&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen637=1;K._();K.Et='menu';
+  K.Ie('<h2>🆕 גרסה 6.37 - שער ההרים!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🌀 בשביל הסופה נפתח <b>שער קסום</b>! הוא מוביל אל <b>שלב 2: הרי הכוכבים</b> - אבל רק למי שאסף את כל 8 התגים.</p><p>🏔️ בהרים מחכים: עיירת הצוקים החדשה עם בית מרפא ומכולת, טלטלים פראיים חזקים מרמה 40, והיכל ההרים - מנצחים את שני מאמני התג (כל ניצחון נותן שדרוג קטן!) ואז את האלוף.</p><p>💪 שלב 1 היה רק ההתחלה. מוכנים לטפס?</p></div><button class="btn grn" id="tlx637" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx637').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3900);
 }catch(e){console.error(e)}}})(window.TL63);
