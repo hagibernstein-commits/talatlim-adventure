@@ -2117,3 +2117,85 @@ window.TL63=(function(prev){return function(K){prev(K);try{
  setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen636&&!F.seen637&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen637=1;K._();K.Et='menu';
   K.Ie('<h2>🆕 גרסה 6.37 - שער ההרים!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🌀 בשביל הסופה נפתח <b>שער קסום</b>! הוא מוביל אל <b>שלב 2: הרי הכוכבים</b> - אבל רק למי שאסף את כל 8 התגים.</p><p>🏔️ בהרים מחכים: עיירת הצוקים החדשה עם בית מרפא ומכולת, טלטלים פראיים חזקים מרמה 40, והיכל ההרים - מנצחים את שני מאמני התג (כל ניצחון נותן שדרוג קטן!) ואז את האלוף.</p><p>💪 שלב 1 היה רק ההתחלה. מוכנים לטפס?</p></div><button class="btn grn" id="tlx637" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx637').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3900);
 }catch(e){console.error(e)}}})(window.TL63);
+
+/* ---- 6.38 elemental caves: battle zones by type - aquarium/water, lava/fire, ice (item 3) ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ const F=K.F;
+ // themed wild zones (item 3: battle zones by type)
+ const ok=i=>!!K.f[i];
+ if(K.d&&!K.d.O){
+  K.d.O={n:'מערת האקווריום',sp:[177,178,179,180,181,67,68].filter(ok),night:[112,107,88,182,180,179].filter(ok),lv:[42,48],bg:['#7ac8f0','#c8ecff','#2a6a9a']};
+  K.d.P={n:'מערת הלבה',sp:[188,189,190,191,65,66].filter(ok),night:[192,193,84,92,114,190].filter(ok),lv:[43,49],bg:['#f0a080','#ffd8b0','#8a3a2a']};
+  K.d.Q={n:'מערת הקרח',sp:[118,121,122,123,124,123].filter(ok),night:[124,122,121,123,124,118].filter(ok),lv:[44,50],bg:['#c8e8f8','#f0f8ff','#6a8ab8']};
+ }
+ const CH3={'#':31,'.':0,'g':1,'G':12,'T':2,'W':49,'*':3};
+ const mkCave=(id,n,zone,rows)=>{if(K.ua[id])return K.ua[id];
+  const tiles=rows.map(r=>[...r].map(c=>CH3[c]??0));
+  const mp={id,n,zone,w:rows[0].length,h:rows.length,indoor:!0,town:!1,buildings:[],npcs:[],links:[],spots:[],items:[],signs:[],doors:[],fields:[],deco:[],tiles};
+  K.ua[id]=mp;return mp};
+ const aq=mkCave('aq-cave','מערת האקווריום','O',[
+  '###########',
+  '#..GG..WW.#',
+  '#.GGGG.WW.#',
+  '#..G.....T#',
+  '#.........#',
+  '#..WW..GG.#',
+  '#..WW..GG.#',
+  '#....g....#',
+  '###########']);
+ aq.tiles[8][5]=8;aq.tiles[7][4]=9;aq.spawn={x:5,y:7};
+ aq.doors.push({x:5,y:8,into:'mt-pass'});
+ aq.signs.push({x:4,y:7,msg:'🌊 מערת האקווריום: מערה רטובה ומנצנצת - כאן חיים רק טלטלים מסוג מים! הם חזקים מאוד, רמה 42 ומעלה.'});
+ const lava=mkCave('lava-cave','מערת הלבה','P',[
+  '###########',
+  '#.T.GG.T..#',
+  '#...GGG...#',
+  '#.G..T..G.#',
+  '#....g....#',
+  '#.G..T..G.#',
+  '#...GGG...#',
+  '#.T.gG.T..#',
+  '###########']);
+ lava.tiles[8][5]=8;lava.tiles[7][6]=9;lava.spawn={x:5,y:7};
+ lava.doors.push({x:5,y:8,into:'mt-pass'});
+ lava.signs.push({x:6,y:7,msg:'🔥 מערת הלבה: המערה הלוהטת - כאן חיים רק טלטלים מסוג אש! רמה 43 ומעלה. בואו עם צוות חזק!'});
+ const ice=mkCave('ice-cave','מערת הקרח','Q',[
+  '###########',
+  '#..G...G..#',
+  '#.GG.G.GG.#',
+  '#..G...G..#',
+  '#....g....#',
+  '#..G...G..#',
+  '#.GG.G.GG.#',
+  '#..G.g.G..#',
+  '###########']);
+ ice.tiles[8][5]=8;ice.tiles[7][4]=9;ice.spawn={x:5,y:7};
+ ice.doors.push({x:5,y:8,into:'mt-pass'});
+ ice.signs.push({x:4,y:7,msg:'❄️ מערת הקרח: המערה הקפואה - כאן חיים רק טלטלים מסוג קרח! רמה 44 ומעלה. מתחממים ובאים!'});
+ // cave doors on the mountain pass left wall + explanatory signs
+ const pass=K.ua['mt-pass'];
+ if(pass&&!pass.doors.some(d=>d.into==='aq-cave')){
+  pass.tiles[3][0]=8;pass.tiles[6][0]=8;pass.tiles[9][0]=8;
+  pass.tiles[3][1]=9;pass.tiles[6][1]=9;pass.tiles[9][1]=9;
+  pass.doors.push({x:0,y:3,into:'aq-cave'});
+  pass.doors.push({x:0,y:6,into:'lava-cave'});
+  pass.doors.push({x:0,y:9,into:'ice-cave'});
+  pass.signs.push({x:1,y:3,msg:'🌊 כאן: מערת האקווריום - טלטלי מים חזקים! רמה 42 ומעלה'});
+  pass.signs.push({x:1,y:6,msg:'🔥 כאן: מערת הלבה - טלטלי אש חזקים! רמה 43 ומעלה'});
+  pass.signs.push({x:1,y:9,msg:'❄️ כאן: מערת הקרח - טלטלי קרח חזקים! רמה 44 ומעלה'});
+ }
+ // cave trainers (one themed battle per cave)
+ if(!(K.Ha||[]).some(t=>t.id==='aq-t1')){
+  K.Ha.push({id:'aq-t1',n:'אלה צוללת האקווריום',map:'aq-cave',x:8,y:3,team:[[179,44],[180,45],[181,46]],reward:420,txt:'המים כאן צלולים אבל הקרבות עזים! הצוות שלי מים מכף רגל עד ראש. צוללים?'});
+  K.Ha.push({id:'lava-t1',n:'ברק שומר הלבה',map:'lava-cave',x:3,y:4,team:[[189,45],[191,46],[66,47]],reward:460,txt:'חם פה, אה? הטלטלים שלי חיים בלבה - הם לא מפחדים משום דבר!'});
+  K.Ha.push({id:'ice-t1',n:'נגה אשפת הקרח',map:'ice-cave',x:5,y:3,team:[[123,46],[122,47],[124,48]],reward:500,txt:'הקרח לא שובר אותי - וגם לא מאמנים! תראו איך טלטלי קרח מנצחים.'});
+ }
+ aq.npcs.push({kind:'trainer',ref:'aq-t1',map:'aq-cave',x:8,y:3,dir:'down',pal:'t'});
+ lava.npcs.push({kind:'trainer',ref:'lava-t1',map:'lava-cave',x:3,y:4,dir:'down',pal:'t'});
+ ice.npcs.push({kind:'trainer',ref:'ice-t1',map:'ice-cave',x:5,y:3,dir:'down',pal:'t'});
+ // whats-new 6.38 (chained on seen637)
+ setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen637&&!F.seen638&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen638=1;K._();K.Et='menu';
+  K.Ie('<h2>🆕 גרסה 6.38 - מערות היסודות!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🌊🔥❄️ במעלה ההרים נפתחו 3 מערות קסומות - ובכל אחת קרבות מסוג אחר:</p><p>🌊 <b>מערת האקווריום</b> - רק טלטלי מים!<br>🔥 <b>מערת הלבה</b> - רק טלטלי אש!<br>❄️ <b>מערת הקרח</b> - רק טלטלי קרח!</p><p>💪 בכל מערה מחכה מאמן מומחה לקרב מיוחד, והטלטלים הפראיים שם חזקים - רמה 42 ומעלה. מקום מצוין לאמן את הצוות ולתפוס טלטלים מפותחים וחזקים!</p></div><button class="btn grn" id="tlx638" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx638').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3900);
+ console.log('6.38 caves: aquarium, lava, ice battle zones');
+}catch(e){console.error(e)}}})(window.TL63);
+
