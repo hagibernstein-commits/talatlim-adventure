@@ -2199,3 +2199,97 @@ window.TL63=(function(prev){return function(K){prev(K);try{
  console.log('6.38 caves: aquarium, lava, ice battle zones');
 }catch(e){console.error(e)}}})(window.TL63);
 
+/* ---- 6.39 stage 3: הרי העננים - more mountains with their own city (item 1a continued, item 8) ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ const F=K.F;
+ const ok=i=>!!K.f[i];
+ if(K.d&&!K.d.R){
+  K.d.R={n:'מעלה העננים',sp:[194,195,197,199,200,201].filter(ok),night:[196,198,204,206,199,200].filter(ok),lv:[50,58],bg:['#b8d0f0','#f0f4ff','#5a6a9a']};
+ }
+ const CH4={'#':31,'.':0,'g':1,'G':12,'T':2,'W':49,'*':3};
+ const mkMap4=(id,n,zone,rows,town)=>{if(K.ua[id])return K.ua[id];
+  const tiles=rows.map(r=>[...r].map(c=>CH4[c]??0));
+  const mp={id,n,zone,w:rows[0].length,h:rows.length,indoor:!1,town:!!town,buildings:[],npcs:[],links:[],spots:[],items:[],signs:[],doors:[],fields:[],deco:[],tiles};
+  K.ua[id]=mp;return mp};
+ // מעלה העננים - cloud pass, wild lv 50+
+ const cpass=mkMap4('cloud-pass','מעלה העננים','R',[
+  '################',
+  '#S..GG....GG..g#',
+  '#...GGG..GGG..g#',
+  '#.T..G..T..G..g#',
+  '#......T......g#',
+  '#..G..TTT..G..g#',
+  '#.GG.........Gg#',
+  '#..G..***..T.g.#',
+  '#.....***....g.#',
+  '#..G......GG.g.#',
+  '#..T..G...G.g..#',
+  '#......G..g....#',
+  '#..GG....g..SD.#',
+  '########g#######']);
+ cpass.tiles[12][13]=8;cpass.tiles[1][15]=8;cpass.tiles[1][1]=9;cpass.tiles[12][12]=9;cpass.spawn={x:7,y:11};
+ cpass.doors.push({x:13,y:12,into:'mt-town'});
+ cpass.doors.push({x:15,y:1,into:'cloud-town'});
+ cpass.signs.push({x:1,y:1,msg:'☁️ מעלה העננים: שלב 3! טלטלים פראיים חזקים מאוד מרמה 50! בקצה המעלה ➡ עיירת העננים'});
+ cpass.signs.push({x:12,y:12,msg:'☁️ למטה: רכבל העננים אל עיירת הצוקים · למעלה: עיירת העננים'});
+ cpass.spots=[{x:3,y:3},{x:12,y:8}];cpass.items=[{x:5,y:5},{x:10,y:10}];
+ // עיירת העננים - cloud city (item 1a: each stage has its own cities)
+ const ctown=mkMap4('cloud-town','עיירת העננים','R',[
+  '################',
+  '#..............#',
+  '#..............#',
+  '#..g..g....T...#',
+  '#..g..g........#',
+  '#..g..g....T...#',
+  '#..g..g........#',
+  '#..g..g........#',
+  '#..g..g....T...#',
+  '#..g..g........#',
+  '#..g..g......T.#',
+  '#..g..g....S...#',
+  '#######g########'],!0);
+ ctown.tiles[11][7]=8;ctown.tiles[11][11]=9;ctown.spawn={x:7,y:10};
+ ctown.doors.push({x:7,y:11,into:'cloud-pass'});
+ ctown.signs.push({x:11,y:11,msg:'☁️ עיירת העננים: 🏥 אחות מרפאת חינם · 🛒 מכולת · העיירה הכי גבוהה בעולם הטלטלים!'});
+ ctown.spots=[{x:2,y:9},{x:13,y:5}];ctown.items=[{x:12,y:3}];
+ const addB4=(mp,b)=>{if(mp.buildings.some(q=>q.icon===b.icon))return;mp.buildings.push(Object.assign({doorX:b.x+Math.floor(b.w/2),frontY:b.y+b.h},b));
+  for(let x=b.x;x<b.x+b.w;x++)mp.tiles[b.y][x]=6;
+  for(let y=b.y+1;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++)mp.tiles[y][x]=7;};
+ addB4(ctown,{x:2,y:1,w:4,h:3,roof:'#6a8ac8',wall:'#eef4ff',icon:'🏥',name:'בית מרפא העננים'});
+ addB4(ctown,{x:8,y:1,w:4,h:3,roof:'#c8a45a',wall:'#fff8e8',icon:'🛒',name:'מכולת העננים'});
+ addB4(ctown,{x:5,y:5,w:6,h:4,roof:'#8ab8e8',wall:'#f0f8ff',icon:'☁️',name:'מרכז העננים'});
+ const sellerKind4=((K.ua['shop-hills']||{}).npcs||[]).map(n=>n.kind).find(k=>k!=='talk'&&k!=='nurse')||'shop';
+ ctown.npcs.push({kind:'nurse',n:'אחות של העננים',x:3,y:4,dir:'down',pal:'nurse',txt:'🏥 גם כאן בעננים מרפאים את כל הצוות - בחינם, תמיד!'});
+ ctown.npcs.push({kind:sellerKind4,n:'רמי של העננים',x:9,y:4,dir:'down',pal:'shop',txt:'🛒 ציוד למטפסי הפסגות הכי גבוהות!'});
+ // trainers (item 8: hardest area so far)
+ if(!(K.Ha||[]).some(t=>t.id==='cl-w1')){
+  K.Ha.push({id:'cl-w1',n:'מרינה מעל העננים',map:'cloud-pass',x:5,y:8,team:[[200,52],[199,53]],reward:520,txt:'כאן מעל העננים הרוח חזקה והקרבות חזקים עוד יותר!'});
+  K.Ha.push({id:'cl-w2',n:'דוד טייס הרכבל',map:'cloud-pass',x:11,y:4,team:[[204,54],[206,55],[197,54]],reward:580,txt:'אני מטיס אנשים לפסגות כבר שנים - אבל בקרבות אף פעם לא עולים עליי!'});
+  K.Ha.push({id:'cl-v1',n:'סבא אלון הוותיק',map:'cloud-town',x:12,y:8,team:[[200,56],[206,57],[195,57]],reward:700,txt:'כל אלופי ההרים עברו דרך העיירה שלי. רוצה להיות כמוהם? נצח אותי קודם!'});
+ }
+ cpass.npcs.push({kind:'trainer',ref:'cl-w1',map:'cloud-pass',x:5,y:8,dir:'down',pal:'t'});
+ cpass.npcs.push({kind:'trainer',ref:'cl-w2',map:'cloud-pass',x:11,y:4,dir:'down',pal:'t'});
+ ctown.npcs.push({kind:'trainer',ref:'cl-v1',map:'cloud-town',x:12,y:8,dir:'down',pal:'t'});
+ // רכבל העננים - cable car in cliff town, opens after beating the mountain champion
+ const mtown=K.ua['mt-town'];
+ if(mtown&&!mtown.doors.some(d=>d.into==='cloud-pass')){
+  for(let x=12;x<15;x++)mtown.tiles[1][x]=6;
+  for(let y=2;y<4;y++)for(let x=12;x<15;x++)mtown.tiles[y][x]=7;
+  mtown.tiles[3][13]=8;
+  if(mtown.tiles[4]&&mtown.tiles[4][13]!=null)mtown.tiles[4][13]=1;
+  mtown.buildings.push({x:12,y:1,w:3,h:3,roof:'#c85a8a',wall:'#ffe8f4',icon:'🚡',name:'רכבל העננים',into:'cloud-pass',doorX:13,frontY:4});
+  mtown.doors.push({x:13,y:3,into:'cloud-pass',req:{ok:()=>!!(K.F&&K.F.defeated&&K.F.defeated.gymM),msg:'🚡 הרכבל לעננים יוצא רק אחרי שמנצחים את גאון, אלוף היכל ההרים, ומקבלים את תג ההרים!'}});
+  mtown.tiles[4][14]=9;
+  mtown.signs.push({x:14,y:4,msg:'🚡 רכבל העננים: מוביל אל שלב 3 - הרי העננים! נפתח אחרי הניצחון על גאון, אלוף ההרים'});
+ }
+ // stage 3 banner
+ setInterval(()=>{try{const F=K.F;if(!F||!F.started)return;const cm=K.an&&K.an();
+  if(cm&&cm.id==='cloud-pass'&&(F.stage||1)<3){F.stage=3;K._();K.Bt('☁️ שלב 3: הרי העננים! הטלטלים כאן מרמה 50 ומעלה - החזקים בעולם!',3200)}
+ }catch(e){}},4000);
+ // whats-new 6.39 (chained on seen638)
+ setInterval(()=>{try{const F=K.F;if(F&&F.started&&F.seen638&&!F.seen639&&K.Et==='map'&&document.querySelector('#modal').style.display!=='flex'){F.seen639=1;K._();K.Et='menu';
+  K.Ie('<h2>🆕 גרסה 6.39 - הרי העננים!</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🚡 נפתח <b>רכבל העננים</b> בעיירת הצוקים! הוא מוביל אל <b>שלב 3: הרי העננים</b> - אבל רק אחרי שמנצחים את גאון, אלוף היכל ההרים, ומקבלים את תג ההרים.</p><p>☁️ מעל העננים מחכים: עיירת העננים החדשה עם בית מרפא ומכולת, מאמנים חזקים במיוחד, וטלטלים פראיים מרמה 50 - החזקים ביותר בעולם!</p><p>💪 זה האתגר הגדול ביותר. מוכנים לטוס?</p></div><button class="btn grn" id="tlx639" style="width:100%">קדימה!</button>',mm=>mm.querySelector('#tlx639').onclick=()=>{K.He();K.Et='map'})}}catch(e){}},3900);
+ console.log('6.39 clouds: stage 3 cloud mountains + city');
+}catch(e){console.error(e)}}})(window.TL63);
+
+
