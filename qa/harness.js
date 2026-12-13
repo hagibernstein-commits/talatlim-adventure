@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const REPO = path.resolve(__dirname, '..', 'talatlim-adventure');
+const REPO = path.resolve(__dirname, '..');
 
 function makeCtx2d() {
   const grad = { addColorStop() {} };
