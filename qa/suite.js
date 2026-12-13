@@ -1,6 +1,6 @@
 // Full nightly QA suite for talatlim-adventure.
 'use strict';
-const { build, tick } = require('/downloads/qa/harness.js');
+const { build, tick, REPO } = require('./harness.js');
 const w = build();
 const K = w.TLK;
 let pass = 0, fail = 0;
@@ -13,8 +13,8 @@ ok(K.f.length === 207, 'dex is 207 (got ' + K.f.length + ')');
 
 // version
 const fs = require('fs');
-const g6 = fs.readFileSync('/downloads/talatlim-adventure/game6.js', 'utf8');
-const tl = fs.readFileSync('/downloads/talatlim-adventure/tl63.js', 'utf8');
+const g6 = fs.readFileSync(''+REPO+'/game6.js', 'utf8');
+const tl = fs.readFileSync(''+REPO+'/tl63.js', 'utf8');
 const m = g6.match(/"(6\.\d+\.\d+)"/);
 ok(!!m, 'version literal present: ' + (m && m[1]));
 ok(m && (+m[1].split('.')[0] > 6 || (+m[1].split('.')[0] === 6 && +m[1].split('.')[1] >= 39)), 'version is at least 6.39.0 (current: ' + (m ? m[0] : 'none') + ')');
