@@ -1,0 +1,218 @@
+// Full nightly QA suite for talatlim-adventure.
+'use strict';
+const { build, tick } = require('/downloads/qa/harness.js');
+const w = build();
+const K = w.TLK;
+let pass = 0, fail = 0;
+function ok(cond, name) { if (cond) { pass++; console.log('PASS', name); } else { fail++; console.log('FAIL', name); } }
+
+// boot sanity
+ok(!!K, 'TLK exposed');
+ok(!!w.TL63, 'TL63 wrapper present');
+ok(K.f.length === 207, 'dex is 207 (got ' + K.f.length + ')');
+
+// version
+const fs = require('fs');
+const g6 = fs.readFileSync('/downloads/talatlim-adventure/game6.js', 'utf8');
+const tl = fs.readFileSync('/downloads/talatlim-adventure/tl63.js', 'utf8');
+const m = g6.match(/"(6\.\d+\.\d+)"/);
+ok(!!m, 'version literal present: ' + (m && m[1]));
+ok(m && (+m[1].split('.')[0] > 6 || (+m[1].split('.')[0] === 6 && +m[1].split('.')[1] >= 39)), 'version is at least 6.39.0 (current: ' + (m ? m[0] : 'none') + ')');
+
+// species integrity: unique names
+const names = K.f.map(s => s.n);
+ok(new Set(names).size === names.length, 'no duplicate species names');
+
+// evo link-back: every evo target exists and is a valid index
+let badEvo = 0;
+K.f.forEach((s, i) => { if (s.evo != null && (s.evo < 0 || s.evo >= K.f.length || !K.f[s.evo])) badEvo++; });
+ok(badEvo === 0, 'all evo targets valid');
+
+// stage-2s do not evolve further (by design of 6.18/6.20 wrapper appends)
+let chained = 0;
+K.f.forEach((s, i) => { if (s.base != null && s.evo != null) chained++; });
+ok(chained === 15, 'no NEW chained third-stage evolutions (15 known three-stage lines)');
+
+// every species has a sprite painter
+let noPainter = 0;
+for (let i = 0; i < K.f.length; i++) { if (!K.H || !K.H[i]) noPainter++; }
+ok(noPainter === 0, 'every species has a sprite painter');
+
+// LOCKED RULE (Hagi 30.11): no retention mechanics anywhere
+{
+  const src = g6 + '\n' + tl;
+  ok(!/daily[_-]?reward|streak[_-]?bonus|come back tomorrow/i.test(src), 'no daily-reward/streak code anywhere');
+  ok(!/יומיומ|רצף ימים/.test(src), 'no streak hebrew strings anywhere');
+  ok((src.match(/כל יום/g) || []).length <= 10, 'only the 10 known pre-rule daily phrases remain (pickup refills, flavor text)');
+}
+
+// F defaults carry NO seen6## fields (popups chain only via tl63 wrappers)
+{
+  const seen = /seen6\d\d/g;
+  const hits6 = (g6.match(seen) || []);
+  ok(hits6.length === 0, 'game6.js has no seen6## popup logic (lives in tl63 only)');
+}
+
+// 6.28: milestones (TLMilestones hook)
+ok(!!w.TLMilestones, 'TLMilestones hook present');
+{
+  const M = w.TLMilestones;
+  ok(M.line(2).includes('עוד 3'), 'milestone progress line counts down');
+  const F = K.F; const b0 = F.balls || 0, c0 = F.coins || 0, st0 = F.started;
+  F.started = 1; F.caught = {1:1,2:1,3:1,4:1,5:1}; F.mscol = {};
+  const fresh = M.check();
+  ok(fresh && fresh.length === 1 && fresh[0][0] === 5, 'first milestone triggers at 5');
+  ok((F.balls || 0) === b0 + 5 && (F.coins || 0) === c0 + 100, 'milestone grants 5 balls + 100 coins');
+  ok(M.check() === null, 'milestone is one-time (no repeat grant)');
+  ok(!/day|יומי|streak|מחר/.test(JSON.stringify(M.TH)), 'no daily/streak mechanics in milestones');
+  F.caught = {}; F.mscol = {}; F.balls = b0; F.coins = c0; F.started = st0;
+}
+ok(/seen628/.test(tl), 'seen628 popup wired');
+
+// 6.29: encyclopedia filters (pure QoL, no rewards)
+ok(!!w.TLDexFilter, 'TLDexFilter hook present');
+{
+  const D = w.TLDexFilter;
+  const caught = {4:1, 168:1};
+  ok(D.pick('all', caught, 207).length === 207, 'filter all shows 207');
+  const c = D.pick('caught', caught, 207);
+  ok(c.length === 2 && c[0] === 4 && c[1] === 168, 'filter caught shows only caught');
+  ok(D.pick('missing', caught, 207).length === 205, 'filter missing shows 205');
+  ok(D.pick('missing', caught, 207).indexOf(4) === -1, 'missing excludes caught');
+}
+ok(/seen629/.test(tl), 'seen629 popup wired');
+
+// 6.30: encyclopedia type filter (pure QoL, display only)
+{
+  const D = w.TLDexFilter;
+  const types = K.f.map(s => s.t);
+  ok(D.TYPES.length === 16, 'type filter covers 16 types');
+  ok(D.TYPES.every(([t, he, col]) => t && he && col), 'every type has hebrew name and color');
+  ok(D.pick2('all', 'fire', {}, types, 207).length === 23, 'type filter: 23 fire talatlim');
+  const cp = D.pick2('caught', 'plant', {4:1}, types, 207);
+  ok(cp.length === 1 && cp[0] === 4, 'type+caught combined filter');
+  ok(D.pick2('missing', 'fire', {0:1, 1:1}, types, 207).length === 21, 'type+missing combined filter');
+}
+ok(/seen630/.test(tl), 'seen630 popup wired');
+
+// 6.31: battle move effectiveness hints (in-moment teaching, no rewards)
+{
+  ok(g6.includes('עוצמה "+e.p+" · נזק "'), 'fight menu shows power + damage range together');
+  ok(g6.includes('"💪 חזק!"'), 'fight menu strong marker present');
+  ok((g6.match(/__TLeff\?window\.__TLeff\(e\.t,Nt\.e\.sp,r\)/g) || []).length === 2, 'both move-label sites use canonical __TLeff');
+  ok(!/e\.p&&r\[e\.t\]&&r\[e\.t\]\[s\]/.test(g6), 'old single-type label calc removed');
+  const eff = w.__TLeff;
+  ok(typeof eff === 'function', '__TLeff exposed');
+  ok(eff('water', 0, {water:{fire:2}}) === 2, 'single-type super effective = 2');
+  const dualIdx = K.f.findIndex(s => s.t2);
+  ok(dualIdx >= 0, 'a dual-type species exists');
+  ok(eff('zzz_unknown', dualIdx, {}) === 1, 'unknown attack type neutral');
+  const cl = eff('fire', dualIdx, {fire:{}});
+  ok(cl <= 2.5 && cl >= .35, 'clamp bounds hold');
+}
+ok(/seen631/.test(tl), 'seen631 popup wired');
+
+// ---- 6.37 stages: magic gate + stage 2 mountains (approved items 1,1a,4,8) ----
+ok(!!(K.d && K.d.M), 'zone M (mountains) registered');
+ok(K.d.M && K.d.M.lv[0] >= 40, 'stage-2 wild zone starts at level 40+ (item 8)');
+ok(!!(K.d && K.d.N) && K.d.N.lv[1] >= 50, 'zone N (peaks) reaches level 50 (item 8)');
+ok(!!K.ua['mt-gate'] && !!K.ua['mt-pass'] && !!K.ua['mt-town'], 'stage-2 maps exist: gate, pass, town (item 1a)');
+{
+  const gate = K.ua['mt-gate'];
+  const door = (gate.doors || []).find(d => d.into === 'mt-pass');
+  ok(!!door && typeof door.req === 'object' && typeof door.req.ok === 'function', 'magic gate door has a function req (item 1)');
+  ok(door && door.req.ok() === false, 'gate stays shut without the 8 badges');
+  ok(!!door.req.msg && door.req.msg.includes('8'), 'locked gate explains the 8-badge requirement in Hebrew');
+}
+{
+  const town = K.ua['mt-town'];
+  ok(town.npcs.some(n => n.kind === 'nurse'), 'cliff town has a native nurse');
+  const sellerKind = ((K.ua['shop-hills'] || {}).npcs || []).map(n => n.kind).find(k => k !== 'talk' && k !== 'nurse');
+  ok(town.npcs.some(n => n.kind === sellerKind), 'cliff town has a native shop seller');
+  ok(!town.npcs.some(n => n.ref === 'gymM'), 'champion NPC hidden until both badge trainers are beaten (item 4)');
+  ok(town.npcs.filter(n => n.kind === 'trainer').length >= 2, 'two badge trainers guard the champion (item 4)');
+}
+ok(K.Ha.some(t => t.id === 'gymMa') && K.Ha.some(t => t.id === 'gymMb') && K.Ha.some(t => t.id === 'gymM'), 'hall trainers + champion registered in Ha');
+ok(K.Ha.find(t => t.id === 'gymM').team.every(p => p[1] >= 47), 'champion team is level 47+ (item 8)');
+ok(/addChamp/.test(tl) && /defeated\.gymMa&&F\.defeated\.gymMb/.test(tl), 'watcher reveals the champion only after both badge trainers fall (item 4)');
+ok(/id:'gymM'[^}]*gym:11[^}]*badge:'תג ההרים'/.test(tl), 'champion win awards the native mountain badge (gym flag)');
+ok(/up_gymMa/.test(tl) && /charm_earth/.test(tl) && /xp_star/.test(tl), 'each badge-trainer win grants a small upgrade (item 4)');
+ok(/F\.stage=2/.test(tl), 'stage counter advances to stage 2 (item 1a)');
+ok(/F\.seen636&&!F\.seen637/.test(tl) && tl.includes('שער ההרים'), 'seen637 whats-new popup chained on seen636');
+{
+  const rs = K.ua['route-storm'];
+  ok(rs && rs.buildings && rs.buildings.some(b => b.into === 'mt-gate'), 'gate entrance building placed on route-storm');
+  ok(rs && (rs.doors || []).some(d => d.into === 'mt-gate'), 'route-storm has a working door into the gate plaza');
+}
+{
+  const i = tl.indexOf('/* ---- 6.37 stages:');
+  const seg = tl.slice(i);
+  ok(!/daily|streak|מתנה יומית|come.?back/i.test(seg.split('6.38 elemental caves')[0]), 'stage system has no retention mechanics (LOCKED RULE)');
+  ok(!/F\.(coins|balls|gballs|uballs|pots)\s*=[^=]/.test(seg.split('setInterval')[0]), 'map/gate setup writes no economy state');
+}
+
+// ---- 6.38 elemental caves: battle zones by type (approved item 3) ----
+ok(!!(K.d && K.d.O && K.d.P && K.d.Q), 'cave zones O/P/Q registered');
+ok(K.d.O.lv[0] >= 42 && K.d.P.lv[0] >= 43 && K.d.Q.lv[0] >= 44, 'cave zones start at level 42+ (stage-2 difficulty)');
+ok(K.d.O.sp.concat(K.d.O.night || []).every(sp => K.f[sp].t === 'water'), 'aquarium cave has only water species');
+ok(K.d.P.sp.concat(K.d.P.night || []).every(sp => K.f[sp].t === 'fire'), 'lava cave has only fire species');
+ok(K.d.Q.sp.concat(K.d.Q.night || []).every(sp => K.f[sp].t === 'ice'), 'ice cave has only ice species');
+{
+  const aq = K.ua['aq-cave'], lv = K.ua['lava-cave'], ic = K.ua['ice-cave'];
+  ok(!!aq && !!lv && !!ic, 'three cave maps exist (item 3)');
+  ok(aq.indoor && lv.indoor && ic.indoor, 'caves are indoor maps');
+  ok([aq, lv, ic].every(c => (c.doors || []).some(d => d.into === 'mt-pass')), 'every cave has a door back to the pass');
+  ok([aq, lv, ic].every(c => (c.signs || []).length >= 1), 'every cave explains itself with a sign (kid-friendly rule)');
+  ok(aq.npcs.some(n => n.kind === 'trainer') && lv.npcs.some(n => n.kind === 'trainer') && ic.npcs.some(n => n.kind === 'trainer'), 'each cave has a themed trainer');
+  ok(['aq-t1', 'lava-t1', 'ice-t1'].every(id => K.Ha.some(t => t.id === id)), 'cave trainers registered in Ha');
+  const pass2 = K.ua['mt-pass'];
+  ok(['aq-cave', 'lava-cave', 'ice-cave'].every(id => pass2.doors.some(d => d.into === id)), 'pass has doors into all three caves');
+  ok(['aq-cave', 'lava-cave', 'ice-cave'].every(id => pass2.tiles.flat().some(v => v === 8)), 'pass has cave door tiles');
+  ok((pass2.signs || []).filter(sg => /מערת/.test(sg.msg)).length >= 3, 'pass signs explain what each cave is');
+}
+ok(/F\.seen637&&!F\.seen638/.test(tl) && tl.includes('מערות היסודות'), 'seen638 whats-new popup chained on seen637');
+{
+  const i = tl.indexOf('6.38 elemental caves');
+  const seg = tl.slice(i);
+  ok(!/daily|streak|מתנה יומית|come.?back/i.test(seg.split('6.39 stage 3')[0]), 'elemental caves have no retention mechanics (LOCKED RULE)');
+  ok(!/F\.(coins|balls|gballs|uballs|pots)\s*=[^=]/.test(seg.split('setInterval')[0]), 'cave setup writes no economy state');
+}
+
+// ---- 6.39 stage 3: cloud mountains + cloud city (approved item 1a continued, item 8) ----
+ok(!!(K.d && K.d.R), 'cloud zone R registered');
+ok(K.d.R && K.d.R.lv[0] >= 50, 'stage-3 wild zone starts at level 50+ (item 8: rising difficulty)');
+ok(K.d.R.sp.concat(K.d.R.night || []).every(sp => !!K.f[sp]), 'cloud zone species all exist');
+{
+  const cp = K.ua['cloud-pass'], ct = K.ua['cloud-town'];
+  ok(!!cp && !!ct, 'stage-3 maps exist: cloud-pass, cloud-town (item 1a)');
+  ok((cp.doors || []).some(d => d.into === 'mt-town'), 'cloud-pass connects back to cliff town');
+  ok((cp.doors || []).some(d => d.into === 'cloud-town') && (ct.doors || []).some(d => d.into === 'cloud-pass'), 'cloud-pass and cloud-town connect both ways');
+  ok(ct.npcs.some(n => n.kind === 'nurse'), 'cloud city has a native nurse');
+  ok(ct.npcs.filter(n => n.kind === 'trainer').length >= 1, 'cloud city has a veteran trainer');
+  ok((ct.signs || []).length >= 1, 'cloud city explains itself with a sign');
+  ok(['cl-w1', 'cl-w2', 'cl-v1'].every(id => K.Ha.some(t => t.id === id)), 'cloud trainers registered in Ha');
+  ok(K.Ha.find(t => t.id === 'cl-v1').team.every(p => p[1] >= 56), 'veteran team is level 56+ (item 8)');
+}
+{
+  const mt = K.ua['mt-town'];
+  const tram = (mt.doors || []).find(d => d.into === 'cloud-pass');
+  ok(!!tram && typeof tram.req === 'object' && typeof tram.req.ok === 'function', 'cable car door has a function req');
+  ok(tram && tram.req.ok() === false, 'cable car stays shut without the mountain badge');
+  ok(!!tram.req.msg && /גאון/.test(tram.req.msg), 'locked cable car explains the champion requirement in Hebrew');
+  ok((mt.signs || []).some(sg => /רכבל/.test(sg.msg)), 'cliff town has a sign explaining the cable car');
+}
+ok(/F\.stage=3/.test(tl), 'stage counter advances to stage 3 (item 1a)');
+ok(/F\.seen638&&!F\.seen639/.test(tl) && tl.includes('הרי העננים'), 'seen639 whats-new popup chained on seen638');
+{
+  const i = tl.indexOf('6.39 stage 3');
+  const seg = tl.slice(i);
+  ok(!/daily|streak|מתנה יומית|come.?back/i.test(seg), 'stage 3 has no retention mechanics (LOCKED RULE)');
+  ok(!/F\.(coins|balls|gballs|uballs|pots)\s*=[^=]/.test(seg.split('setInterval')[0]), 'cloud setup writes no economy state');
+}
+
+// ---- 6.39.1 text fixes ----
+ok(g6.includes('}. טיפ: תה מרפא'), 'status tip line has proper punctuation');
+ok(/כל 8 התגים: העלה, הגל, הכפור, הביצה, הלהבה, הערפל, החול והסערה/.test(tl), 'gate sage names the real 8 badges');
+
+console.log(pass + ' PASS, ' + fail + ' FAIL');
+process.exit(fail ? 1 : 0);
