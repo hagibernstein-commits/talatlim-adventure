@@ -214,5 +214,8 @@ ok(/F\.seen638&&!F\.seen639/.test(tl) && tl.includes('הרי העננים'), 'se
 ok(g6.includes('}. טיפ: תה מרפא'), 'status tip line has proper punctuation');
 ok(/כל 8 התגים: העלה, הגל, הכפור, הביצה, הלהבה, הערפל, החול והסערה/.test(tl), 'gate sage names the real 8 badges');
 
+// ---- 6.39.2 guidance polish ----
+ok(/הרכבל 🚡 בעיירה מחכה/.test(tl), 'mountain-badge win banner points kids to the cable car');
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
