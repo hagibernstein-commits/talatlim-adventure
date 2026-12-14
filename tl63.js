@@ -2109,7 +2109,7 @@ window.TL63=(function(prev){return function(K){prev(K);try{
   if(F.defeated.gymMa&&!F.up_gymMa){F.up_gymMa=1;F.items.charm_earth=(F.items.charm_earth||0)+1;K._();K.Bt('🎁 שדרוג קטן: קמיע האדמה! מחזיקים אותו לחיזוק מכות אדמה ב־20%',3000)}
   if(F.defeated.gymMb&&!F.up_gymMb){F.up_gymMb=1;F.items.xp_star=(F.items.xp_star||0)+1;K._();K.Bt('🎁 שדרוג קטן: כוכב הניסיון! בונוס 50% נקודות ניסיון למחזיק',3000)}
   F.hof=F.hof||[];
-  if(F.defeated.gymM&&!F.hof.some(h=>h.id==='gymM')){F.hof.push({id:'gymM',ts:Date.now(),title:'אלוף היכל ההרים',team:F.party.slice(0,6).map(p=>({sp:p.sp,lv:p.lv,shiny:!!p.shiny}))});K._();K.Bt('👑 תג ההרים אצלכם! נרשמתם בהיכל התהילה!',3200)}
+  if(F.defeated.gymM&&!F.hof.some(h=>h.id==='gymM')){F.hof.push({id:'gymM',ts:Date.now(),title:'אלוף היכל ההרים',team:F.party.slice(0,6).map(p=>({sp:p.sp,lv:p.lv,shiny:!!p.shiny}))});K._();K.Bt('👑 תג ההרים אצלכם! נרשמתם בהיכל התהילה! הרכבל 🚡 בעיירה מחכה לכם לשלב 3!',3800)}
   const cm=K.an&&K.an();
   if(cm&&cm.id==='mt-pass'&&(F.stage||1)<2){F.stage=2;K._();K.Bt('🏔️ שלב 2: הרי הכוכבים! הטלטלים כאן מרמה 40 ומעלה!',3200)}
  }catch(e){}},4000);
