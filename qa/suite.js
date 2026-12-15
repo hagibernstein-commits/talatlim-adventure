@@ -217,5 +217,55 @@ ok(/כל 8 התגים: העלה, הגל, הכפור, הביצה, הלהבה, ה�
 // ---- 6.39.2 guidance polish ----
 ok(/הרכבל 🚡 בעיירה מחכה/.test(tl), 'mountain-badge win banner points kids to the cable car');
 
+// ---- 6.33 live catch-chance hints ----
+ok(g6.includes('__TLcc'), 'ball picker __TLcc helper present');
+ok((g6.match(/סיכוי עכשיו: \$\{__TLcc\(/g) || []).length === 3, 'three dynamic ball labels');
+ok(g6.includes('f[Nt.e.sp].cr*[1,1.6,2.4][t]'), 'hint mirrors live catch formula (ball multipliers + species cr)');
+ok(g6.includes('.03,.97'), 'hint keeps live catch clamps');
+ok(/F\.seen632&&!F\.seen633/.test(tl) && tl.includes('F.seen633=1') && tl.includes('כמה סיכוי יש לכדור'), 'seen633 popup wired and chained on seen632');
+{
+  const i = g6.indexOf('__TLcc');
+  const seg = g6.slice(i, i + 700);
+  ok(!/F\.(balls|gballs|uballs|coins|pots)\s*[-+]?=[^=]/.test(seg), 'catch hint is info-only (no item/economy writes)');
+}
+
+// ---- 6.34 damage-range preview on fight moves ----
+ok(g6.includes('__TLdr'), 'fight menu __TLdr damage-range helper present');
+ok(g6.includes('נזק "+__TLdr(__TLmon,e)+"'), 'fight label shows damage range');
+ok(g6.includes('("burn"===t.status?.8:1)*(1+.5*(t.bst||0))'), 'range mirrors live attack-stat modifiers (burn, boosts)');
+ok(g6.includes('window.__TLdm?window.__TLdm(Nt.e):1'), 'range mirrors live defense modifier');
+ok(g6.includes('Math.floor(b*.85)'), 'range low end uses the live 0.85 roll floor');
+ok(/F\.seen633&&!F\.seen634/.test(tl) && tl.includes('F.seen634=1') && tl.includes('כמה נזק יעשה המהלך'), 'seen634 popup wired and chained on seen633');
+{
+  const i = g6.indexOf('__TLdr');
+  const seg = g6.slice(i, i + 900);
+  ok(!/F\.(coins|balls|gballs|uballs|pots)\s*[-+]?=[^=]/.test(seg), 'damage preview is info-only (no economy writes)');
+}
+
+// ---- 6.35 foe type badge on battle HP bar ----
+ok(g6.includes('</b> ${E(f[t.sp].t)}${f[t.sp].t2?E(f[t.sp].t2):""} <span style="opacity:.7;font-size:11px">${Nt.trainer?Nt.trainer.n:'), 'foe HP bar shows type badge next to name');
+ok(g6.includes('f[t.sp].t2?E(f[t.sp].t2):""'), 'foe badge handles dual types');
+ok(/F\.seen634&&!F\.seen635/.test(tl) && tl.includes('F.seen635=1') && tl.includes('איזה סוג היריב'), 'seen635 popup wired and chained on seen634');
+{
+  const i = g6.indexOf('</b> ${E(f[t.sp].t)}');
+  const seg = g6.slice(Math.max(0, i - 200), i + 400);
+  ok(!/F\.(coins|balls|gballs|uballs|pots)\s*[-+]?=[^=]/.test(seg), 'type badge is display-only (no state writes)');
+}
+
+// ---- 6.36 status + held-item explanations on monster info card ----
+ok(g6.includes('__TLsx={burn:'), 'info card has status explanations dict');
+['burn','poison','sleep','freeze','confuse','para'].forEach(st => {
+  ok(g6.includes(st+':"'), 'status explanation exists for ' + st);
+});
+ok(g6.includes('${__TLsx[e.status]||Kt(e)}'), 'info card shows status explanation when status present');
+ok(g6.includes('🎒 ${$[e.item].n}: ${$[e.item].d||""}'), 'info card shows held-item description');
+ok(g6.includes('תה מרפא 🍵 מרפא את זה'), 'status explanation includes the tea cure tip');
+ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includes('מה קרה לטלטל'), 'seen636 popup wired and chained on seen635');
+{
+  const i = g6.indexOf('__TLsx={burn:');
+  const seg = g6.slice(i, i + 1400);
+  ok(!/F\.(coins|balls|gballs|uballs|pots)\s*[-+]?=[^=]/.test(seg), 'info card explanations are display-only (no state writes)');
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
