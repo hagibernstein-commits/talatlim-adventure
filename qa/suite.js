@@ -267,5 +267,24 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   ok(!/F\.(coins|balls|gballs|uballs|pots)\s*[-+]?=[^=]/.test(seg), 'info card explanations are display-only (no state writes)');
 }
 
+// ---- trainer battle-dialog smoke test (6.37-6.39 new trainers): Re renders full team data ----
+{
+  const mbox = w.document.querySelector('#mbox');
+  ['mt-w1', 'mt-w2', 'gymMa', 'gymMb', 'gymM', 'aq-t1', 'lava-t1', 'ice-t1', 'cl-w1', 'cl-w2', 'cl-v1'].forEach(id => {
+    const tr = K.Ha.find(t => t.id === id);
+    if (!tr) { ok(false, 'trainer ' + id + ' exists'); return; }
+    K.Et = 'map';
+    let threw = null;
+    try { K.Re(tr); } catch (e) { threw = e; }
+    ok(!threw, 'battle dialog for ' + id + ' renders without throwing' + (threw ? ': ' + threw.message : ''));
+    const html = mbox.innerHTML || '';
+    ok(html.includes(tr.n), 'battle dialog for ' + id + ' shows trainer name');
+    tr.team.forEach(p => {
+      ok(html.includes(K.f[p[0]].n) && html.includes(String(p[1])), 'battle dialog for ' + id + ' lists ' + K.f[p[0]].n + ' lv' + p[1]);
+    });
+  });
+  K.Et = 'map';
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
