@@ -286,5 +286,24 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   K.Et = 'map';
 }
 
+// ---- 6.8 cloud save (encrypted, opt-in): security + behavior locks ----
+{
+  const i = tl.indexOf('6.8.0 Cloud save');
+  ok(i > 0, 'cloud-save block present');
+  const seg = tl.slice(i, tl.indexOf('6.9.0', i) > 0 ? tl.indexOf('6.9.0', i) : i + 9000);
+  ok(seg.includes('firebasedatabase.app'), 'cloud save uses the Firebase RTDB endpoint');
+  ok(seg.includes('iterations:6e4') && seg.includes("hash:'SHA-256'"), 'cloud PIN stretched with PBKDF2 60k SHA-256');
+  ok(seg.includes("'AES-GCM'") && seg.includes('length:256'), 'cloud save encrypted with AES-GCM-256');
+  ok(/encS\([^)]*\)['"]?[),]/.test(seg) && seg.indexOf('encS(p.cloud.name') < seg.indexOf('rPut(p.cloud.key'), 'upload encrypts before writing (encS then rPut)');
+  ok(!/rPut\([^,]*,\s*(K\.F|st\))/.test(seg), 'raw state never uploaded unencrypted');
+  ok(seg.includes("/^\\d{4}$/"), 'cloud PIN must be exactly 4 digits');
+  ok(seg.includes('p.noCloud=1'), 'declining the cloud prompt persists opt-out (no nag loop)');
+  ok(seg.includes('!p.cloud&&!p.noCloud'), 'cloud prompt is one-time opt-in only');
+  ok(/rec\.at<=\(p\.cloud\.at\|\|0\)/.test(seg), 'boot pull never downgrades to an older remote save');
+  ok(/reg\.players\.push\(\{id:/.test(seg) && !/players\.(splice|filter)\s*\(/.test(seg), 'cloud load only adds profiles, never deletes or replaces');
+  ok(seg.includes("ln=nm+' ('+s++ +')'"), 'cloud load renames on name collision');
+  ok(!/daily|streak|מתנה יומית|come.?back/i.test(seg), 'cloud save has no retention mechanics (LOCKED RULE)');
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
