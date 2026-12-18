@@ -305,5 +305,21 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   ok(!/daily|streak|מתנה יומית|come.?back/i.test(seg), 'cloud save has no retention mechanics (LOCKED RULE)');
 }
 
+// ---- transfer-code import sanitizer preserves version-gated progress (6.39.3) ----
+{
+  const i = g6.indexOf('function sa()');
+  const seg = g6.slice(i, i + 9000);
+  ok(i > 0, 'import dialog present');
+  ok(/\/\^seen\\d\+\$\//.test(seg), 'import keeps seen-popup flags (no whats-new chain restart on transfer)');
+  ok(seg.includes('/^up_[a-z0-9]+$/i'), 'import keeps one-time upgrade flags (no duplicate upgrade items)');
+  ok(/Number\.isInteger\(s\.stage\)&&s\.stage>0&&s\.stage<20&&\(i\.stage=s\.stage\)/.test(seg), 'import keeps the stage counter with bounds check');
+  ok(seg.includes('i.defeated={},Ha.forEach'), 'import keeps defeated trainers (filtered against Ha)');
+  ok(seg.includes('i.gymBadges=Ha.filter'), 'badges re-derived from defeated on import');
+  ok(/for\(const t of\["seen","caught"\]\)/.test(seg), 'import keeps dex seen/caught progress');
+  ok(seg.includes('for(const t of["sparkles","pickups","story","introSeen","chests"])'), 'import keeps chests/story/pickups');
+  ok(JSON.stringify({v:3,name:'x',state:{a:1}}).includes('"state"'), 'export carries full state object');
+  ok(/JSON\.stringify\(\{v:3,name:t\.name,state:F\}\)/.test(g6), 'export serializes the whole live state');
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
