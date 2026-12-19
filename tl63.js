@@ -2176,13 +2176,13 @@ window.TL63=(function(prev){return function(K){prev(K);try{
  const pass=K.ua['mt-pass'];
  if(pass&&!pass.doors.some(d=>d.into==='aq-cave')){
   pass.tiles[3][0]=8;pass.tiles[6][0]=8;pass.tiles[9][0]=8;
-  pass.tiles[3][1]=9;pass.tiles[6][1]=9;pass.tiles[9][1]=9;
+  pass.tiles[4][2]=9;pass.tiles[7][2]=9;pass.tiles[10][2]=9;
   pass.doors.push({x:0,y:3,into:'aq-cave'});
   pass.doors.push({x:0,y:6,into:'lava-cave'});
   pass.doors.push({x:0,y:9,into:'ice-cave'});
-  pass.signs.push({x:1,y:3,msg:'🌊 כאן: מערת האקווריום - טלטלי מים חזקים! רמה 42 ומעלה'});
-  pass.signs.push({x:1,y:6,msg:'🔥 כאן: מערת הלבה - טלטלי אש חזקים! רמה 43 ומעלה'});
-  pass.signs.push({x:1,y:9,msg:'❄️ כאן: מערת הקרח - טלטלי קרח חזקים! רמה 44 ומעלה'});
+  pass.signs.push({x:2,y:4,msg:'🌊 כאן: מערת האקווריום - טלטלי מים חזקים! רמה 42 ומעלה'});
+  pass.signs.push({x:2,y:7,msg:'🔥 כאן: מערת הלבה - טלטלי אש חזקים! רמה 43 ומעלה'});
+  pass.signs.push({x:2,y:10,msg:'❄️ כאן: מערת הקרח - טלטלי קרח חזקים! רמה 44 ומעלה'});
  }
  // cave trainers (one themed battle per cave)
  if(!(K.Ha||[]).some(t=>t.id==='aq-t1')){
