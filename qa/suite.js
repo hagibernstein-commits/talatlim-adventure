@@ -321,5 +321,56 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   ok(/JSON\.stringify\(\{v:3,name:t\.name,state:F\}\)/.test(g6), 'export serializes the whole live state');
 }
 
+// ---- map reachability: every door and trainer on the stage 2-3 maps is walkable on foot (6.39.4) ----
+{
+  const blocked = K.ut;
+  const bfs = (mp, sx, sy) => {
+    const T = mp.tiles, H = T.length, W = T[0].length;
+    const walk = (x, y) => { const v = T[y] && T[y][x]; return v != null && !blocked.has(v); };
+    if (!walk(sx, sy)) return null;
+    const seen = new Set([sx + ',' + sy]); const q = [[sx, sy]];
+    while (q.length) {
+      const [x, y] = q.shift();
+      for (const [dx, dy] of [[0,1],[0,-1],[1,0],[-1,0]]) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+        const k = nx + ',' + ny;
+        if (seen.has(k) || !walk(nx, ny)) continue;
+        seen.add(k); q.push([nx, ny]);
+      }
+    }
+    return seen;
+  };
+  const adj = (reach, x, y) => [[0,1],[0,-1],[1,0],[-1,0]].some(([dx, dy]) => reach.has((x + dx) + ',' + (y + dy)));
+  ['mt-gate','mt-pass','mt-town','aq-cave','lava-cave','ice-cave','cloud-pass','cloud-town'].forEach(id => {
+    const mp = K.ua[id];
+    if (!mp) { ok(false, 'map ' + id + ' exists'); return; }
+    const sp = mp.spawn || { x: 2, y: 2 };
+    const reach = bfs(mp, sp.x, sp.y);
+    ok(!!reach, id + ': spawn tile is walkable');
+    if (!reach) return;
+    (mp.doors || []).forEach(d => ok(adj(reach, d.x, d.y), id + ': door to ' + d.into + ' can be reached on foot'));
+    (mp.npcs || []).forEach(n => ok(adj(reach, n.x, n.y), id + ': ' + (n.ref || n.kind) + ' can be reached on foot'));
+  });
+  {
+    const rs = K.ua['route-storm'];
+    const gd = (rs.doors || []).find(d => d.into === 'mt-gate');
+    ok(!!gd, 'route-storm has the gate door');
+    if (gd) {
+      const T = rs.tiles, H = T.length, W = T[0].length;
+      const walk = (x, y) => { const v = T[y] && T[y][x]; return v != null && !blocked.has(v); };
+      const seenAll = new Set(); let best = new Set();
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const k = x + ',' + y;
+        if (seenAll.has(k) || !walk(x, y)) continue;
+        const comp = bfs(rs, x, y); comp.forEach(c => seenAll.add(c));
+        if (comp.size > best.size) best = comp;
+      }
+      ok(best.size > 1000, 'route-storm main walkable area is large (' + best.size + ' tiles)');
+      ok(adj(best, gd.x, gd.y), 'gate building door on route-storm sits on the main walkable area');
+    }
+  }
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
