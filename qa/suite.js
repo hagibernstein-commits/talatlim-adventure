@@ -372,5 +372,29 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   }
 }
 
+// ---- 6.40: every stage 2-3 map has a way back (no one-way traps) ----
+{
+  const gate = K.ua['mt-gate'];
+  const lastRow = gate.tiles.length - 1;
+  ok(gate.tiles[lastRow][6] === 35, 'gate plaza has a walkable exit tile at the south edge');
+  ok(gate.exit === 1, 'gate plaza is flagged as an exit map');
+  ok(gate.back && gate.back.map === 'route-storm', 'gate plaza exit leads back to route-storm');
+  const rs = K.ua['route-storm'];
+  const b = (rs.buildings || []).find(x => x.into === 'mt-gate');
+  ok(!!b, 'route-storm still has the gate building');
+  ok(gate.back && b && gate.back.x === b.doorX && gate.back.y === b.frontY, 'gate exit lands right in front of the gate building');
+  ok(gate.back && rs.tiles[gate.back.y] && !K.ut.has(rs.tiles[gate.back.y][gate.back.x]), 'gate exit landing tile on route-storm is walkable');
+  ok(!K.ut.has(35), 'exit tile 35 is walkable (players can step on it)');
+}
+{
+  const stageMaps = ['mt-gate','mt-pass','mt-town','aq-cave','lava-cave','ice-cave','cloud-pass','cloud-town'];
+  stageMaps.forEach(id => {
+    const mp = K.ua[id];
+    const hasDoor = (mp.doors || []).length > 0;
+    const hasExit = mp.exit === 1 && mp.back && K.ua[mp.back.map];
+    ok(hasDoor || hasExit, id + ' has a way back out');
+  });
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
