@@ -2292,4 +2292,21 @@ window.TL63=(function(prev){return function(K){prev(K);try{
  console.log('6.39 clouds: stage 3 cloud mountains + city');
 }catch(e){console.error(e)}}})(window.TL63);
 
+/* ---- 6.40: the mountain gate plaza needs a way back to the world (native exit tile 35) ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ const gate=K.ua['mt-gate'],rs=K.ua['route-storm'];
+ if(gate&&rs&&gate.tiles){
+  const b=(rs.buildings||[]).find(x=>x.into==='mt-gate');
+  const lastRow=gate.tiles.length-1;
+  if(b&&gate.tiles[lastRow]&&gate.tiles[lastRow][6]!=null){
+   gate.tiles[lastRow][6]=35;
+   gate.back={map:'route-storm',x:b.doorX,y:b.frontY};
+   gate.exit=1;
+   if(!(gate.signs||[]).some(s=>s.x===7&&s.y===lastRow-1))gate.signs.push({x:7,y:lastRow-1,msg:'🚪 כאן יורדים בחזרה אל שביל הסופה. (וגם: משבצת היציאה למטה)'});
+  }
+ }
+ console.log('6.40 gate exit: way back to route-storm wired');
+}catch(e){console.error(e)}}})(window.TL63);
+
+
 
