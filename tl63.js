@@ -2308,5 +2308,23 @@ window.TL63=(function(prev){return function(K){prev(K);try{
  console.log('6.40 gate exit: way back to route-storm wired');
 }catch(e){console.error(e)}}})(window.TL63);
 
+/* ---- 6.40.1: the cliff-town pickup was walled in by the later cable-car building ---- */
+window.TL63=(function(prev){return function(K){prev(K);try{
+ const town=K.ua['mt-town'];
+ if(town&&town.items&&town.tiles){
+  const free=(x,y)=>{const v=town.tiles[y]&&town.tiles[y][x];return v!=null&&!K.ut.has(v)};
+  town.items=town.items.map(it=>{
+   const v=town.tiles[it.y]&&town.tiles[it.y][it.x];
+   if(v==null||!K.ut.has(v))return it;
+   for(let y=3;y<town.tiles.length-1;y++)for(let x=1;x<town.tiles[0].length-1;x++)
+     if(free(x,y)&&!(town.items||[]).some(o=>o!==it&&o.x===x&&o.y===y)&&!(town.npcs||[]).some(n=>n.x===x&&n.y===y))
+       return {x,y};
+   return it;
+  });
+ }
+ console.log('6.40.1 cliff-town pickup unblocked');
+}catch(e){console.error(e)}}})(window.TL63);
+
+
 
 
