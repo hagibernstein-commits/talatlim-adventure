@@ -396,5 +396,52 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   });
 }
 
+// ---- 6.40.1: no pickups walled in; encounter grass reachable ----
+{
+  let blockedItems = [];
+  Object.keys(K.ua).forEach(id => {
+    const m = K.ua[id];
+    if (!m || !m.items) return;
+    m.items.forEach(it => {
+      const v = m.tiles[it.y] && m.tiles[it.y][it.x];
+      if (v != null && K.ut.has(v)) blockedItems.push(id + '@' + it.x + ',' + it.y);
+    });
+  });
+  ok(blockedItems.length === 0, 'no pickup item sits on a blocked tile (found: ' + (blockedItems.join(' ') || 'none') + ')');
+}
+{
+  const blocked = K.ut;
+  const bfs = (mp, sx, sy) => {
+    const T = mp.tiles, H = T.length, W = T[0].length;
+    const walk = (x, y) => { const v = T[y] && T[y][x]; return v != null && !blocked.has(v); };
+    if (!walk(sx, sy)) return null;
+    const seen = new Set([sx + ',' + sy]); const q = [[sx, sy]];
+    while (q.length) {
+      const [x, y] = q.shift();
+      for (const [dx, dy] of [[0,1],[0,-1],[1,0],[-1,0]]) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+        const k = nx + ',' + ny;
+        if (seen.has(k) || !walk(nx, ny)) continue;
+        seen.add(k); q.push([nx, ny]);
+      }
+    }
+    return seen;
+  };
+  ['mt-pass','aq-cave','lava-cave','ice-cave','cloud-pass'].forEach(id => {
+    const mp = K.ua[id];
+    const sp = mp.spawn || { x: 2, y: 2 };
+    const reach = bfs(mp, sp.x, sp.y);
+    let grass = 0, reachable = 0;
+    mp.tiles.forEach((row, y) => row.forEach((v, x) => { if (v === 12) { grass++; if (reach && reach.has(x + ',' + y)) reachable++; } }));
+    ok(grass > 0 && grass === reachable, id + ': every encounter grass tile is reachable (' + reachable + '/' + grass + ')');
+  });
+  {
+    const town = K.ua['mt-town'];
+    const reach = bfs(town, town.spawn.x, town.spawn.y);
+    (town.items || []).forEach(it => ok(!!reach && reach.has(it.x + ',' + it.y), 'mt-town pickup at ' + it.x + ',' + it.y + ' is reachable on foot'));
+  }
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
