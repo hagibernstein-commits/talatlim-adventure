@@ -547,7 +547,7 @@ window.TL63_extras=function(K,X){
   Ie(`<h2>🪪 כרטיס מאמן והיכל התהילה</h2><div class="tlcard"><h3>${esc(nm)}</h3><div style="font-size:14px">🎖 דרגה: <b>${title}</b></div>
    <div style="font-size:13px;margin-top:6px;line-height:1.6">📖 נתפסו ${cau}/${tot} · נראו ${seen}<br>🌈 סוגים באוסף: ${types}/16 · ✨ בוהקים: ${F.shinyCaught||0}<br>🪙 ${F.coins} מטבעות · ⏱ זמן משחק: ${hr?hr+' שעות ו־':''}${mn} דקות</div>
    <div class="tlbadges">${GYMS.map(g=>`<div class="tlb ${F.defeated&&F.defeated[g[0]]?'on':''}"><i>${g[1]}</i>${g[2]}</div>`).join('')}</div>
-   <div style="font-size:13px">👑 אלופים: ${F.defeated&&F.defeated.champion?'✅ הזוהר':'⬜ הזוהר'} · ${F.defeated&&F.defeated.champion2?'✅ הסופה':'⬜ הסופה'}</div></div>
+   <div style="font-size:13px">👑 אלופים: ${F.defeated&&F.defeated.champion?'✅ הזוהר':'⬜ הזוהר'} · ${F.defeated&&F.defeated.champion2?'✅ הסופה':'⬜ הסופה'}</div><div style="font-size:13px;margin-top:4px">🏔️ ${({1:'שלב 1 · ארץ ההתחלה',2:'שלב 2 · הרי הכוכבים',3:'שלב 3 · הרי העננים'})[F.stage||1]||'שלב 1'} · תג ההרים: ${F.defeated&&F.defeated.gymM?'✅':'⬜'}</div></div>
    <h3 style="margin:12px 0 4px">🏆 היכל התהילה</h3>`+(hof.length?hof.map(h=>`<div class="tlhof"><b>${esc(h.title)}</b><br><small>${new Date(h.ts).toLocaleDateString('he-IL')}</small><div class="team" data-h="${h.id}"></div></div>`).join(''):'<div class="flav">עדיין ריק. נצחו את אלוף אצטדיון הזוהר או את אלוף הסופה והצוות שלכם יירשם כאן לתמיד!</div>')+
    `<button class="btn sec" id="tlcx" style="width:100%;margin-top:8px">סגור</button>`,
    m=>{m.querySelector('#tlcx').onclick=()=>{K.He();K.Et='map'};
