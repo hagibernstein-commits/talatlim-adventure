@@ -443,5 +443,43 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   }
 }
 
+// ---- 6.41: whole-game world invariants + stage line on the trainer card ----
+{
+  let badDoors = [], badLinks = [], badNpcs = [];
+  Object.keys(K.ua).forEach(id => {
+    const m = K.ua[id];
+    if (!m || !m.tiles) return;
+    (m.doors || []).forEach(d => {
+      const tgt = K.ua[d.into];
+      if (!tgt) badDoors.push(id + '->' + d.into + ' (no map)');
+      else if (!tgt.spawn) badDoors.push(id + '->' + d.into + ' (no spawn)');
+    });
+    (m.links || []).forEach(l => {
+      const tgt = K.ua[l.to];
+      if (!tgt) { badLinks.push(id + '->' + l.to + ' (no map)'); return; }
+      const v = tgt.tiles[l.ty] && tgt.tiles[l.ty][l.tx];
+      if (v == null || K.ut.has(v)) badLinks.push(id + '->' + l.to + '@' + l.tx + ',' + l.ty);
+    });
+    (m.npcs || []).forEach(n => {
+      const v = m.tiles[n.y] && m.tiles[n.y][n.x];
+      if (v == null || K.ut.has(v)) badNpcs.push(id + ':' + (n.ref || n.kind) + '@' + n.x + ',' + n.y);
+    });
+  });
+  ok(badDoors.length === 0, 'every door leads to a map with a spawn (found: ' + (badDoors.join(' ') || 'none') + ')');
+  ok(badLinks.length === 0, 'every edge link lands on a walkable tile (found: ' + (badLinks.join(' ') || 'none') + ')');
+  ok(badNpcs.length === 0, 'no NPC stands on a blocked tile (found: ' + (badNpcs.join(' ') || 'none') + ')');
+  const placed = K.Ha.filter(t => K.ua[t.map] && Number.isInteger(t.x) && Number.isInteger(t.y));
+  const badTrainers = placed.filter(t => {
+    const v = K.ua[t.map].tiles[t.y] && K.ua[t.map].tiles[t.y][t.x];
+    return v == null || K.ut.has(v);
+  });
+  ok(badTrainers.length === 0, 'every map-placed trainer stands on a walkable tile (found: ' + badTrainers.map(t => t.id).join(' ') + ')');
+  ok(placed.length > 60, 'most trainers are map-placed (' + placed.length + ' of ' + K.Ha.length + ')');
+}
+{
+  ok(/תג ההרים: \$\{F\.defeated&&F\.defeated\.gymM\?'✅':'⬜'\}/.test(tl), 'trainer card shows the mountain badge');
+  ok(/שלב 2 · הרי הכוכבים/.test(tl) && /שלב 3 · הרי העננים/.test(tl), 'trainer card names the stages in Hebrew');
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
