@@ -481,5 +481,56 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   ok(/שלב 2 · הרי הכוכבים/.test(tl) && /שלב 3 · הרי העננים/.test(tl), 'trainer card names the stages in Hebrew');
 }
 
+// ---- whole-world reachability: every door and every NPC reachable from each map's spawn ----
+{
+  const blocked = K.ut;
+  const bfs = (mp, sx, sy) => {
+    const T = mp.tiles, H = T.length, W = T[0].length;
+    const walk = (x, y) => { const v = T[y] && T[y][x]; return v != null && !blocked.has(v); };
+    if (!walk(sx, sy)) return null;
+    const seen = new Set([sx + ',' + sy]); const q = [[sx, sy]];
+    while (q.length) {
+      const [x, y] = q.shift();
+      for (const [dx, dy] of [[0,1],[0,-1],[1,0],[-1,0]]) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+        const k = nx + ',' + ny;
+        if (seen.has(k) || !walk(nx, ny)) continue;
+        seen.add(k); q.push([nx, ny]);
+      }
+    }
+    return seen;
+  };
+  const tileAt = (mp, x, y) => (mp.tiles[y] ? mp.tiles[y][x] : undefined);
+  const reachableSpot = (mp, reach, x, y) => {
+    for (const [dx, dy] of [[0,1],[0,-1],[1,0],[-1,0]]) {
+      if (reach.has((x + dx) + ',' + (y + dy))) return true;
+      // counter-top service: talk across tile 39 with the player one tile further out
+      if (tileAt(mp, x + dx, y + dy) === 39 && reach.has((x + 2*dx) + ',' + (y + 2*dy))) return true;
+    }
+    return false;
+  };
+  const badDoors = [], badNpcs = [];
+  let checked = 0;
+  Object.keys(K.ua).forEach(id => {
+    const m = K.ua[id];
+    if (!m || !m.tiles || !m.spawn) return;
+    const reach = bfs(m, m.spawn.x, m.spawn.y);
+    if (!reach) { badNpcs.push(id + ': spawn not walkable'); return; }
+    checked++;
+    (m.doors || []).forEach(d => { if (!reachableSpot(m, reach, d.x, d.y)) badDoors.push(id + '->' + d.into); });
+    (m.npcs || []).forEach(n => { if (!reachableSpot(m, reach, n.x, n.y)) badNpcs.push(id + ':' + (n.ref || n.kind)); });
+  });
+  ok(checked > 70, 'reachability checked across most maps (' + checked + ')');
+  ok(badDoors.length === 0, 'every door in every map is reachable from the map spawn (found: ' + (badDoors.slice(0,6).join(' ') || 'none') + ')');
+  ok(badNpcs.length === 0, 'every NPC in every map is reachable from the map spawn (found: ' + (badNpcs.slice(0,6).join(' ') || 'none') + ')');
+}
+
+// ---- 6.41.1: stage 2-3 zones scale like the rest of the world ----
+{
+  ok(/M:4,N:5,O:4,P:4,Q:5,R:6\}\[t\]\|\|1/.test(g6), 'wild-level offsets cover the stage 2-3 zones (M-R)');
+  ['M','N','O','P','Q','R'].forEach(z => ok(K.d[z] && K.d[z].lv[0] >= 40, 'zone ' + z + ' keeps its level band'));
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
