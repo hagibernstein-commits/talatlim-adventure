@@ -2054,7 +2054,7 @@ window.TL63=(function(prev){return function(K){prev(K);try{
  // badge trial (item 4): two hall trainers then the champion, via the native gym flow
  if(!(K.Ha||[]).some(t=>t.id==='gymMa')){
   K.Ha.push({id:'gymMa',n:'דנה · מאמנת ההיכל',map:'mt-town',x:6,y:10,team:[[46,42],[47,43]],reward:300,txt:'ברוכים הבאים להיכל ההרים! אנחנו שני מאמני התג - וכל ניצחון על אחד מאיתנו נותן שדרוג קטן. מתחילים?'});
-  K.Ha.push({id:'gymMb',n:'יוסי · מטפס ההיכל',map:'mt-town',x:9,y:10,team:[[53,44],[54,45],[55,45]],reward:400,txt:'דנה חזקה, אה? אצלי זה נגמר רק כשהצוות שלך נושם כבד. בואו נראה!'});
+  K.Ha.push({id:'gymMb',n:'יוסי · מטפס ההיכל',map:'mt-town',x:9,y:10,team:[[53,44],[54,45],[55,45]],reward:400,txt:'דנה חזקה, אה? אצלי זה נגמר רק כשהצוות שלך כבר עייף. בואו נראה!'});
   K.Ha.push({id:'gymM',n:'גאון · אלוף ההרים',gym:11,badge:'תג ההרים',map:'mt-town',x:7,y:9,team:[[55,47],[56,48],[57,49],[58,50]],reward:900,txt:'הגעתם לראש ההר! אני גאון, אלוף היכל ההרים. תג ההרים מחכה רק לחזקים ביותר. לקרב!'});
  }
  town.npcs.push({kind:'trainer',ref:'gymMa',map:'mt-town',x:6,y:10,dir:'down',pal:'t'});
@@ -2067,7 +2067,7 @@ window.TL63=(function(prev){return function(K){prev(K);try{
  // two trainers on the pass
  if(!(K.Ha||[]).some(t=>t.id==='mt-w1')){
   K.Ha.push({id:'mt-w1',n:'נועה מטפסת ההרים',map:'mt-pass',x:5,y:8,team:[[46,41],[48,42]],reward:280,txt:'האוויר בפסגות דליל, אבל הקרבות שלי לוהטים! מוכנים?'});
-  K.Ha.push({id:'mt-w2',n:'אבי שובל ההרים',map:'mt-pass',x:11,y:4,team:[[53,42],[54,43],[47,43]],reward:320,txt:'אני פותח שבילים בהרים כבר עשרים שנה. אף טלטלן לא עוצר אותי!'});
+  K.Ha.push({id:'mt-w2',n:'אבי סולל השבילים',map:'mt-pass',x:11,y:4,team:[[53,42],[54,43],[47,43]],reward:320,txt:'אני פותח שבילים בהרים כבר עשרים שנה. אף טלטלן לא עוצר אותי!'});
  }
  pass.npcs.push({kind:'trainer',ref:'mt-w1',map:'mt-pass',x:5,y:8,dir:'down',pal:'t'});
  pass.npcs.push({kind:'trainer',ref:'mt-w2',map:'mt-pass',x:11,y:4,dir:'down',pal:'t'});
@@ -2188,7 +2188,7 @@ window.TL63=(function(prev){return function(K){prev(K);try{
  if(!(K.Ha||[]).some(t=>t.id==='aq-t1')){
   K.Ha.push({id:'aq-t1',n:'אלה צוללת האקווריום',map:'aq-cave',x:8,y:3,team:[[179,44],[180,45],[181,46]],reward:420,txt:'המים כאן צלולים אבל הקרבות עזים! הצוות שלי מים מכף רגל עד ראש. צוללים?'});
   K.Ha.push({id:'lava-t1',n:'ברק שומר הלבה',map:'lava-cave',x:3,y:4,team:[[189,45],[191,46],[66,47]],reward:460,txt:'חם פה, אה? הטלטלים שלי חיים בלבה - הם לא מפחדים משום דבר!'});
-  K.Ha.push({id:'ice-t1',n:'נגה אשפת הקרח',map:'ice-cave',x:5,y:3,team:[[123,46],[122,47],[124,48]],reward:500,txt:'הקרח לא שובר אותי - וגם לא מאמנים! תראו איך טלטלי קרח מנצחים.'});
+  K.Ha.push({id:'ice-t1',n:'נגה שומרת הקרח',map:'ice-cave',x:5,y:3,team:[[123,46],[122,47],[124,48]],reward:500,txt:'הקרח לא שובר אותי - וגם לא מאמנים! תראו איך טלטלי קרח מנצחים.'});
  }
  aq.npcs.push({kind:'trainer',ref:'aq-t1',map:'aq-cave',x:8,y:3,dir:'down',pal:'t'});
  lava.npcs.push({kind:'trainer',ref:'lava-t1',map:'lava-cave',x:3,y:4,dir:'down',pal:'t'});
@@ -2302,7 +2302,7 @@ window.TL63=(function(prev){return function(K){prev(K);try{
    gate.tiles[lastRow][6]=35;
    gate.back={map:'route-storm',x:b.doorX,y:b.frontY};
    gate.exit=1;
-   if(!(gate.signs||[]).some(s=>s.x===7&&s.y===lastRow-1))gate.signs.push({x:7,y:lastRow-1,msg:'🚪 כאן יורדים בחזרה אל שביל הסופה. (וגם: משבצת היציאה למטה)'});
+   if(!(gate.signs||[]).some(s=>s.x===7&&s.y===lastRow-1))gate.signs.push({x:7,y:lastRow-1,msg:'🚪 כאן יורדים בחזרה אל שביל הסופה - פשוט צועדים למטה!'});
   }
  }
  console.log('6.40 gate exit: way back to route-storm wired');
