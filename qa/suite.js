@@ -532,5 +532,13 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   ['M','N','O','P','Q','R'].forEach(z => ok(K.d[z] && K.d[z].lv[0] >= 40, 'zone ' + z + ' keeps its level band'));
 }
 
+// ---- 6.41.2: kid-facing copy fixes ----
+{
+  ok(tl.includes('נגה שומרת הקרח'), 'ice cave trainer has a proper name (no typo)');
+  ok(!tl.includes('אשפת הקרח'), 'the mistyped ice-trainer name is gone');
+  ok(tl.includes('אבי סולל השבילים'), 'mountain trail trainer name matches his story');
+  ok(tl.includes('פשוט צועדים למטה!'), 'gate exit sign tells kids exactly what to do');
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
