@@ -540,5 +540,17 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   ok(tl.includes('פשוט צועדים למטה!'), 'gate exit sign tells kids exactly what to do');
 }
 
+// ---- 6.41.3: battle-text and quest-copy cleanups ----
+{
+  ok(g6.includes('תה מרפא 🍵 פותר את זה!'), 'status tip no longer says "tea heals heals"');
+  ok(!g6.includes('תה מרפא  מרפא'), 'the doubled heals wording is gone');
+  ok(g6.includes('שינה מפסידה תורות, ותה מרפא או החלפה יעזרו'), 'sleep message reads as one sentence');
+  ok(g6.includes('נכווה! 🔥 הכוויה'), 'burn message gets its icon and single spacing');
+  ok(g6.includes('הורעל! ☠️ הרעל'), 'poison message gets its icon and single spacing');
+  ok(g6.includes('לוויתן סופה'), 'storm-whale name has its space');
+  ok(!/\u05E9\u05E2\u05E8\u05D9 \u05E7\u05E1\u05DD  /.test(g6), 'portal quest text has no double space');
+  ok(g6.includes('נרקיס מבקשת להביא מכתב לשלג'), 'letter quest text has no double space');
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
