@@ -552,5 +552,13 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   ok(g6.includes('נרקיס מבקשת להביא מכתב לשלג'), 'letter quest text has no double space');
 }
 
+// ---- 6.41.4: class lock - no double spaces inside kid-facing Hebrew ----
+{
+  const both = g6 + '\n' + tl;
+  const bad = (both.match(/[\u0590-\u05FF][^"'<>\n`]{0,45}  /g) || []);
+  ok(bad.length === 0, 'no double spaces inside Hebrew text (found ' + bad.length + ')');
+  if (bad.length) bad.slice(0, 3).forEach(b => console.log('   sample:', b));
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
