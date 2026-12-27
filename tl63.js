@@ -1030,7 +1030,8 @@ window.TL63_r3=function(K,X){
  // menu buttons
  setInterval(()=>{try{if(K.Et!=='menu')return;const mn=$q('#mnu');if(!mn)return;
   const add=(id,t,fn,tg)=>{const g=mn.querySelector(tg)||mn;if(g.querySelector('#'+id))return;const x=document.createElement('button');x.className='btn';x.id=id;x.innerHTML=t;x.onclick=()=>{K.Pe('mnu');fn()};g.appendChild(x)};
-  add('tlfm','🌊 מהלכי שדה',fmModal,'#mgG');add('tlgang','🕶️ כנופיית הצל',gang,'#mgJ')}catch(e){}},500);
+  add('tlfm','🌊 מהלכי שדה',fmModal,'#mgG');add('tlgang','🕶️ כנופיית הצל',gang,'#mgJ');
+  if(!window.TL63_hasCloud||!window.TL63_hasCloud())add('tlcloud','☁️ שמירה בענן',()=>{try{window.TL63_openCloud&&window.TL63_openCloud()}catch(e){}});}catch(e){}},500);
  setInterval(()=>{const F=K.F;if(F&&F.started&&F.seen64&&!F.seen65&&K.Et==='map'){F.seen65=1;K._();K.Et='menu';K.Ie(`<h2>🆕 גרסה 6.5</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🪓💪🌊 <b>מהלכי שדה:</b> מנצחים אלופי היכל ופותחים חיתוך, גלישה וכוח. עוצרים מול עץ או סלע ולוחצים אליו. הסבר בתפריט ☰.</p><p>🕶️ <b>כנופיית הצל:</b> שישה שומרי צל בשבילים ומנהיג אחד בגבעות. אחרי שמנצחים את כולם הוא מופיע.</p></div><button class="btn grn" id="tlx" style="width:100%">יוצאים!</button>`,mm=>mm.querySelector('#tlx').onclick=closeM)}},3000);
  setInterval(()=>{const F=K.F;if(F&&F.started&&F.seen65&&!F.seen66&&K.Et==='map'){F.seen66=1;K._();K.Et='menu';K.Ie(`<h2>🆕 גרסה 6.6 - שלטים ותיקונים</h2><div style="text-align:right;font-size:14px;line-height:1.55"><p>🪧 <b>שלטים חדשים:</b> ליד כל עץ שאפשר לחתוך, סלע שאפשר לדחוף ומים שאפשר לשוט בהם יש שלט קטן. השלט מסביר מה צריך ואיך - קרבו אליו ולחצו בדיקה!</p><p>🪓💪 עצים שחתכתם וסלעים שדחפתם <b>נשארים ככה לתמיד</b>, גם אחרי שסוגרים את המשחק וחוזרים.</p><p>🕶️ תוקן הפרס אחרי הקרב מול ראש הצל: עכשיו מקבלים בדיוק את מה שמובטח - 1200 מטבעות.</p></div><button class="btn grn" id="tlx" style="width:100%">יוצאים!</button>`,mm=>mm.querySelector('#tlx').onclick=closeM)}},3100);
 };
@@ -1171,7 +1172,16 @@ window.TL63_r5=function(K,X){
    });
   }
   // one-time opt-in prompt while walking on the map
-  setInterval(()=>{try{const p=cur();if(p&&K.F&&K.F.started&&K.Et==='map'&&!p.cloud&&!p.noCloud&&!modalOpen()){p.cloudAsked=1;pinModal(p)}}catch(e){}},2500);
+  // 6.42.1: a brand-new profile is not asked to set up cloud backup (approved 27.12).
+ // The feature stays reachable from the menu: window.TL63_openCloud().
+ window.TL63_hasCloud=()=>{try{const p=cur();return !!(p&&p.cloud)}catch(e){return true}};
+ window.TL63_openCloud=()=>{try{const p=cur();if(p&&K.F&&K.F.started&&!p.cloud)pinModal(p)}catch(e){}};
+ setInterval(()=>{try{const p=cur();if(p&&K.F&&K.F.started&&K.Et==='map'&&!p.cloud&&!p.noCloud&&!modalOpen()){
+  const F=K.F;
+  const fresh=(F.coins||0)===0&&!F.badges&&!(F.captures||0)&&!Object.keys(F.quests||{}).length&&!(F.gymBadges||[]).length;
+  p.cloudAsked=1;
+  if(fresh){p.noCloud=1;try{origSave()}catch(e){}return}
+  pinModal(p)}}catch(e){}},2500);
   // restore-from-cloud button on the title screen
   function injectBtn(){
    try{
