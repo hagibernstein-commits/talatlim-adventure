@@ -560,5 +560,11 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   if (bad.length) bad.slice(0, 3).forEach(b => console.log('   sample:', b));
 }
 
+// ---- 6.41.4: starter-card flavor copy ----
+{
+  ok(g6.includes('העלים שעל ראשו עוקבים אחרי השמש'), 'plant starter flavor reads correctly');
+  ok(g6.includes('נולד מטיפת הטל הראשונה של הבוקר'), 'water starter flavor uses the definite form');
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
