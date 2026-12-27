@@ -576,5 +576,15 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   ok(g6.includes('ברוך הבא לכפר הפרחים'), 'the new-player tutorial hint is untouched');
 }
 
+// ---- 6.42.1: new profiles are not nagged about cloud backup ----
+{
+  ok(tl.includes('window.TL63_openCloud'), 'cloud backup can still be opened on demand');
+  ok(tl.includes('window.TL63_hasCloud'), 'the menu can tell whether a cloud save exists');
+  ok(tl.includes("add('tlcloud'"), 'the menu offers cloud backup');
+  ok(/if\(fresh\)\{p\.noCloud=1/.test(tl), 'a fresh profile is skipped without the prompt');
+  ok(tl.includes('pinModal(p)}}catch(e){}},2500)'), 'existing saves still get the cloud prompt');
+  ok(tl.includes('p.cloudAsked=1'), 'the prompt is still marked as asked');
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
