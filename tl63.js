@@ -623,7 +623,17 @@ window.TL63_extras=function(K,X){
  // the closers return to the menu: re-open menu panel when modals close from menu context
  const He0=K.He;
  // first-run notice
- setInterval(()=>{const F=K.F;if(F&&F.started&&!F.seen63&&K.Et==='map'){K.Et='menu';whatsNew(true)}},2500);
+ setInterval(()=>{const F=K.F;if(F&&F.started&&!F.seen63&&K.Et==='map'){
+  // 6.42: a brand-new profile gets only the newest release notice (approved 27.12).
+  // The tutorial and every in-game explanation stay exactly as they are.
+  const fresh=(F.coins||0)===0&&!F.badges&&!Object.keys(F.caught||{}).length&&!Object.keys(F.quests||{}).length&&!(F.gymBadges||[]).length;
+  if(fresh){
+   ['seen63','seen64','seen65','seen66','seen67','seen68','seen69','seen610','seen612','seen614','seen615','seen616','seen617','seen618','seen619','seen620','seen621','seen622','seen623','seen624','seen626','seen627','seen628','seen629','seen630','seen631','seen632','seen633','seen634','seen635','seen636','seen637','seen638'].forEach(k=>{F[k]=1});
+   try{const st=stones(),lead=(F.party||[])[0],sp=lead&&lead.sp!=null?lead.sp:null,tp=sp!=null&&K.f[sp]?K.f[sp].t:'fire',m={fire:'flame',water:'wave',plant:'leaf'}[tp]||'flame';st[m]=(st[m]||0)+1;F.gift63=1}catch(e){}
+   K._();K.Y('buy');K.Bt('🎁 מתנת הצטרפות: אבן התפתחות מתאימה לטלטל הראשון שלכם!',2800);
+   return;
+  }
+  K.Et='menu';whatsNew(true)}},2500);
 };
 /* ---- music: original procedural chiptune (WebAudio, look-ahead scheduler) ---- */
 (function(){
