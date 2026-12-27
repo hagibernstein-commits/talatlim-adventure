@@ -568,7 +568,7 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
 
 // ---- 6.42.0: new profiles skip historical release notices ----
 {
-  ok(tl.includes('const fresh=(F.coins||0)===0'), 'fresh-profile detection is in place');
+  ok(tl.includes('const fresh=(F.coins||0)===0') && tl.includes('!(F.captures||0)'), 'fresh-profile detection ignores the starter in caught');
   ok(tl.includes('מתנת הצטרפות'), 'a new profile still gets the 6.3 evolution-stone gift, without the popup');
   ok(tl.includes("'seen63','seen64'") && tl.includes("'seen637','seen638'"), 'the skip list covers every historical flag');
   ok(tl.includes('!F.seen639'), 'the newest release notice still shows for a new profile');
