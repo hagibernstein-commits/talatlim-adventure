@@ -566,5 +566,15 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   ok(g6.includes('נולד מטיפת הטל הראשונה של הבוקר'), 'water starter flavor uses the definite form');
 }
 
+// ---- 6.42.0: new profiles skip historical release notices ----
+{
+  ok(tl.includes('const fresh=(F.coins||0)===0'), 'fresh-profile detection is in place');
+  ok(tl.includes('מתנת הצטרפות'), 'a new profile still gets the 6.3 evolution-stone gift, without the popup');
+  ok(tl.includes("'seen63','seen64'") && tl.includes("'seen637','seen638'"), 'the skip list covers every historical flag');
+  ok(tl.includes('!F.seen639'), 'the newest release notice still shows for a new profile');
+  ok(tl.includes('whatsNew(true)'), 'older saves still get the full 6.3 notice');
+  ok(g6.includes('ברוך הבא לכפר הפרחים'), 'the new-player tutorial hint is untouched');
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
