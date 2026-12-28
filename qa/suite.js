@@ -586,5 +586,11 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   ok(tl.includes('p.cloudAsked=1'), 'the prompt is still marked as asked');
 }
 
+// ---- 6.42.2: the joining gift explains where to use the stone ----
+{
+  ok(tl.includes('כרטיס הטלטל באוסף'), 'the joining-gift toast points to the collection card');
+  ok(tl.includes('אבן התפתחות! פותחים את כרטיס'), 'the toast is the new, explanatory one');
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
