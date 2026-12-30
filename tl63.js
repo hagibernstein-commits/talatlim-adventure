@@ -606,7 +606,7 @@ window.TL63_extras=function(K,X){
   <p>💥 <b>מספרי נזק</b> קופצים בקרב, ומכה קריטית נראית גדולה.</p>
   <p>🪪 <b>כרטיס מאמן והיכל תהילה</b> בתפריט: תגים, דרגה, וצוות האלופים שלכם.</p>
   <p>💾 <b>שמירות בשם</b> בתפריט: שומרים לפני קרב קשה וחוזרים.</p>
-  <p>🎣 <b>חכה</b> ו־🚲 <b>אופניים</b> בתפריט ← ציוד הרפתקנים. עם חכה עומדים מול מים ולוחצים על כפתור הפעולה כדי לדוג טלטלי מים.</p>
+  <p>🎣 <b>חכה</b> ו־🚲 <b>אופניים</b> בתפריט ← 🎒 ציוד: חכה ואופניים. עם חכה עומדים מול מים ולוחצים על כפתור הפעולה כדי לדוג טלטלי מים.</p>
   <p>🏡 <b>מעון היום</b> בתפריט: משאירים טלטל אצל סבתא חכמה והוא עולה רמה כל 12 דקות אמיתיות.</p></div>`+
   (gift?`<div class="tlrow"><span style="font-size:28px">🎁</span><div><b>מתנת עדכון!</b><br><small>אבן התפתחות אחת לבחירה</small></div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">${STONES.map(s=>`<button class="btn" data-g="${s.k}" style="min-height:48px;padding:4px;font-size:22px">${s.i}</button>`).join('')}</div>`:'')+
   `<button class="btn grn" id="tlwn" style="width:100%;margin-top:10px">מעולה, יוצאים להרפתקה!</button>`,
@@ -695,7 +695,7 @@ window.TL63_more=function(K,X){
  const DIR={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
  const closeM=()=>{K.He();K.Et='map'};
  const GEAR=[{k:'rod',i:'🎣',n:'חכת דייגים',cost:300,d:'עומדים מול מים ולוחצים על כפתור הפעולה כדי לדוג טלטלי מים!'},
-             {k:'bike',i:'🚲',n:'אופניים מתקפלים',cost:600,d:'הולכים מהר יותר בחוץ. מדליקים ומכבים בתפריט (ציוד הרפתקנים).'}];
+             {k:'bike',i:'🚲',n:'אופניים מתקפלים',cost:600,d:'הולכים מהר יותר בחוץ. מדליקים ומכבים בתפריט ← 🎒 ציוד: חכה ואופניים.'}];
  function gear(){
   const F=K.F;
   K.Ie(`<h2>🎒 ציוד הרפתקנים</h2><div class="flav">🪙 ${F.coins} מטבעות</div>`+
@@ -720,7 +720,7 @@ window.TL63_more=function(K,X){
    // an NPC or sign in front takes priority is not needed: water tiles have none
    ev.stopImmediatePropagation();ev.preventDefault();
    const F=K.F;
-   if(!F.rod){K.Bt('🎣 צריך חכה! קונים בתפריט ☰ ← ציוד הרפתקנים',3500);return}
+   if(!F.rod){K.Bt('🎣 צריך חכה! קונים בתפריט ☰ ← 🎒 ציוד: חכה ואופניים',3500);return}
    if(!F.party.some(m=>m.hp>0)){K.Bt('הצוות עייף - קודם לבית החולים',2500);return}
    fishing=true;K.Bt('🎣 משליכים חכה...',1600);K.Y('throw');
    const wait=1400+Math.random()*2200;
