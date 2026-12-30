@@ -592,5 +592,13 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   ok(tl.includes('אבן התפתחות! פותחים את כרטיס'), 'the toast is the new, explanatory one');
 }
 
+// ---- 6.42.3: gear pointers name the real menu button ----
+{
+  ok(tl.includes("add('🎒 ציוד: חכה ואופניים'"), 'the menu button exists with that label');
+  ok(!/← ציוד הרפתקנים/.test(tl), 'no pointer sends kids to a label that is not in the menu');
+  ok(tl.includes('🎒 ציוד: חכה ואופניים'), 'the pointers use the real label');
+  ok(tl.includes('<h2>🎒 ציוד הרפתקנים</h2>'), 'the gear screen title is unchanged');
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
