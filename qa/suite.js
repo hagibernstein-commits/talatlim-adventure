@@ -600,5 +600,13 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   ok(tl.includes('<h2>🎒 ציוד הרפתקנים</h2>'), 'the gear screen title is unchanged');
 }
 
+// ---- 6.42.4: copy names the action button as it is labelled ----
+{
+  ok(!g6.includes('כפתור הפעולה'), 'the tutorial no longer invents a button name');
+  ok(!tl.includes('כפתור הפעולה'), 'the fishing instructions use the real button name');
+  ok(g6.includes('וכפתור בדיקה ליד דלתות ודמויות'), 'the tutorial says "כפתור בדיקה"');
+  ok(tl.includes('לוחצים על כפתור בדיקה כדי לדוג'), 'fishing says "כפתור בדיקה"');
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
