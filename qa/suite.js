@@ -608,5 +608,23 @@ ok(/F\.seen635&&!F\.seen636/.test(tl) && tl.includes('F.seen636=1') && tl.includ
   ok(tl.includes('לוחצים על כפתור בדיקה כדי לדוג'), 'fishing says "כפתור בדיקה"');
 }
 
+// ---- 6.42.5: offline coverage lock (index.html refs must be precached) ----
+{
+  const html = fs.readFileSync('' + REPO + '/index.html', 'utf8');
+  const swSrc = fs.readFileSync('' + REPO + '/sw.js', 'utf8');
+  const local = [];
+  const re = /(?:src|href)="([^"]+)"/g;
+  let m2;
+  while ((m2 = re.exec(html))) {
+    const v = m2[1];
+    if (!v || v.startsWith('data:') || v.startsWith('http://') || v.startsWith('https://') || v.startsWith('#')) continue;
+    local.push(v.replace(/^\.\//, ''));
+  }
+  const assets = (swSrc.match(/const ASSETS=\[([\s\S]*?)\]/) || [])[1] || '';
+  const missing = local.filter(f => !assets.includes(f));
+  ok(local.length > 0, 'index.html references local files (' + local.length + ')');
+  ok(missing.length === 0, 'every local file in index.html is precached for offline (missing: ' + missing.join(', ') + ')');
+}
+
 console.log(pass + ' PASS, ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
